@@ -1,0 +1,38 @@
+{
+  "name": "quest-log",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/sdk",
+    "packages/core",
+    "packages/cli",
+    "plugins/*",
+    "packages/web"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -b && npm run build -w @quest-log/web",
+    "dev": "npm run dev -w @quest-log/web",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "npm run test:e2e -w @quest-log/web",
+    "check:deps": "tsx scripts/check-deps.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

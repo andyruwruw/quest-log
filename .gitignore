@@ -1,0 +1,7 @@
+SPEC.md
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo

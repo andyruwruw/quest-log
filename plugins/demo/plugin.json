@@ -1,0 +1,14 @@
+{
+  "id": "demo",
+  "version": "0.1.0",
+  "sdk": "^0.1.0",
+  "description": "Deterministic fake data for every slot. Used for development, screenshots, and tests.",
+  "permissions": {
+    "hosts": [],
+    "fsRoots": [],
+    "commands": []
+  },
+  "entries": {
+    "server": "dist/server.js"
+  }
+}

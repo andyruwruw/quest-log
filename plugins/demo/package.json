@@ -1,0 +1,18 @@
+{
+  "name": "@quest-log/plugin-demo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./plugin.json": "./plugin.json",
+    "./fixtures/*": "./fixtures/*"
+  },
+  "dependencies": {
+    "@quest-log/sdk": "0.1.0"
+  }
+}

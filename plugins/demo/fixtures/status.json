@@ -1,0 +1,8 @@
+[
+  { "label": "quest-log server", "state": "ok", "detail": "127.0.0.1:47823" },
+  { "label": "GitHub links", "state": "ok", "detail": "gh 2.64, 4 links tracked" },
+  { "label": "Claude usage", "state": "warning", "detail": "Transcripts 2 min behind" },
+  { "label": "Nightly build", "state": "running", "detail": "Step 4 of 7" },
+  { "label": "Staging deploy", "state": "error", "detail": "Health check failed at 09:12" },
+  { "label": "Dashboard snapshots", "state": "pending", "detail": "Next refresh in 3 min" }
+]

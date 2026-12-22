@@ -1,0 +1,13 @@
+{
+  "name": "@quest-log/cli",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "quest": "./dist/cli.js"
+  },
+  "dependencies": {
+    "@quest-log/sdk": "0.1.0"
+  }
+}

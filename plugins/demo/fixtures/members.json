@@ -1,0 +1,5 @@
+[
+  { "kind": "dir", "key": "~/Documents/Github/quest-log", "label": "quest-log" },
+  { "kind": "dir", "key": "~/Documents/Github/billing-api", "label": "billing-api" },
+  { "kind": "session", "key": "a1f3", "label": "builder session" }
+]

@@ -1,0 +1,7 @@
+# macaroni's processes for this folder: each runs in its own terminal in a processes tab.
+# dir is relative to this folder; start runs it when the tab opens.
+
+[[process]]
+name = "Dev Run"
+command = "npm run dev"
+start = false

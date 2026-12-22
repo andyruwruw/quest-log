@@ -1,0 +1,8 @@
+[
+  { "id": "i-1", "questId": "quest-log", "kind": "ask", "title": "Merge plan for M1?", "source": { "agent": "builder" }, "createdAt": "2026-12-18T10:06:00Z", "pinned": false, "state": "open" },
+  { "id": "i-2", "questId": "quest-log", "kind": "done", "title": "Workspace builds on Windows", "source": { "agent": "builder" }, "createdAt": "2026-12-18T10:02:00Z", "pinned": false },
+  { "id": "i-3", "questId": "billing-api", "kind": "link", "title": "PR #482: retry webhooks", "url": "https://github.com/example/billing-api/pull/482", "source": { "agent": "reviewer" }, "createdAt": "2026-12-18T09:51:00Z", "pinned": false, "state": "open" },
+  { "id": "i-4", "questId": "docs-refresh", "kind": "note", "title": "Found 3 stale docs", "source": { "agent": "writer" }, "createdAt": "2026-12-18T09:30:00Z", "pinned": false },
+  { "id": "i-5", "questId": "infra", "kind": "panel", "title": "Grafana: API latency", "url": "https://grafana.example/d/api", "source": { "agent": "ops" }, "createdAt": "2026-12-18T09:12:00Z", "pinned": true },
+  { "id": "i-6", "questId": "quest-log", "kind": "artifact", "title": "PLAN.md review", "source": { "agent": "reviewer" }, "createdAt": "2026-12-18T08:58:00Z", "pinned": false }
+]

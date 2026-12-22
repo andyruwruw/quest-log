@@ -1,0 +1,13 @@
+{
+  "board": [
+    { "id": "w-101", "title": "Split M2 into 2a and 2b", "status": "done", "owner": "planner", "lastActive": "2026-12-18T09:40:00Z" },
+    { "id": "w-102", "title": "Scaffold workspace", "status": "running", "owner": "builder", "lastActive": "2026-12-18T10:05:00Z" },
+    { "id": "w-103", "title": "Glass shell at target viewport", "status": "running", "owner": "builder", "lastActive": "2026-12-18T10:04:00Z" },
+    { "id": "w-104", "title": "Measure strip GPU budget", "status": "pending", "owner": "andrew", "lastActive": "2026-12-18T08:00:00Z", "waitingOn": "hardware" },
+    { "id": "w-105", "title": "Confirm display scale", "status": "pending", "owner": "andrew", "lastActive": "2026-12-18T08:00:00Z", "waitingOn": "decision" }
+  ],
+  "agents": [
+    { "id": "a1f3", "name": "builder", "quest": "quest-log", "status": "running", "task": "Writing the web shell" },
+    { "id": "9c0e", "name": "reviewer", "quest": "billing-api", "status": "pending", "task": "Waiting for CI" }
+  ]
+}
