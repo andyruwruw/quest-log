@@ -69,485 +69,877 @@
     }
   ],
   "days": [
-    {
-      "cost": 7.11,
-      "tokens": 1639000
-    },
-    {
-      "cost": 10.17,
-      "tokens": 2288000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 4.74,
-      "tokens": 1186000
-    },
-    {
-      "cost": 5.1,
-      "tokens": 1154000
-    },
-    {
-      "cost": 8.56,
-      "tokens": 2378000
-    },
-    {
-      "cost": 5.73,
-      "tokens": 1350000
-    },
-    {
-      "cost": 10.72,
-      "tokens": 3069000
-    },
-    {
-      "cost": 2.17,
-      "tokens": 625000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 7.64,
-      "tokens": 1757000
-    },
-    {
-      "cost": 5.96,
-      "tokens": 1439000
-    },
-    {
-      "cost": 13.21,
-      "tokens": 3073000
-    },
-    {
-      "cost": 10.9,
-      "tokens": 2885000
-    },
-    {
-      "cost": 8.81,
-      "tokens": 2275000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 9.66,
-      "tokens": 2337000
-    },
-    {
-      "cost": 11.47,
-      "tokens": 2887000
-    },
-    {
-      "cost": 8.43,
-      "tokens": 2323000
-    },
-    {
-      "cost": 12.94,
-      "tokens": 3067000
-    },
-    {
-      "cost": 11.66,
-      "tokens": 2993000
-    },
-    {
-      "cost": 3.6,
-      "tokens": 864000
-    },
-    {
-      "cost": 1.54,
-      "tokens": 383000
-    },
-    {
-      "cost": 14.07,
-      "tokens": 3245000
-    },
-    {
-      "cost": 11.09,
-      "tokens": 2470000
-    },
-    {
-      "cost": 13.28,
-      "tokens": 3632000
-    },
-    {
-      "cost": 12.27,
-      "tokens": 3451000
-    },
-    {
-      "cost": 9.29,
-      "tokens": 2495000
-    },
-    {
-      "cost": 3.29,
-      "tokens": 828000
-    },
-    {
-      "cost": 4.64,
-      "tokens": 1174000
-    },
-    {
-      "cost": 13.8,
-      "tokens": 3094000
-    },
-    {
-      "cost": 14.37,
-      "tokens": 3812000
-    },
-    {
-      "cost": 18.1,
-      "tokens": 5023000
-    },
-    {
-      "cost": 9.39,
-      "tokens": 2319000
-    },
-    {
-      "cost": 14.31,
-      "tokens": 3170000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 15.93,
-      "tokens": 3648000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 18.36,
-      "tokens": 5092000
-    },
-    {
-      "cost": 18.23,
-      "tokens": 4365000
-    },
-    {
-      "cost": 12.17,
-      "tokens": 2983000
-    },
-    {
-      "cost": 18.78,
-      "tokens": 5390000
-    },
-    {
-      "cost": 8.65,
-      "tokens": 2009000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 10.43,
-      "tokens": 2297000
-    },
-    {
-      "cost": 12.75,
-      "tokens": 3134000
-    },
-    {
-      "cost": 14.98,
-      "tokens": 4295000
-    },
-    {
-      "cost": 16.89,
-      "tokens": 4325000
-    },
-    {
-      "cost": 15.94,
-      "tokens": 4261000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 5.4,
-      "tokens": 1489000
-    },
-    {
-      "cost": 12.89,
-      "tokens": 3195000
-    },
-    {
-      "cost": 8.61,
-      "tokens": 2276000
-    },
-    {
-      "cost": 8.04,
-      "tokens": 1806000
-    },
-    {
-      "cost": 10.33,
-      "tokens": 2389000
-    },
-    {
-      "cost": 12.42,
-      "tokens": 2778000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 7.73,
-      "tokens": 2173000
-    },
-    {
-      "cost": 17.08,
-      "tokens": 3935000
-    },
-    {
-      "cost": 11.43,
-      "tokens": 2792000
-    },
-    {
-      "cost": 13.29,
-      "tokens": 3038000
-    },
-    {
-      "cost": 21.18,
-      "tokens": 6131000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 13.27,
-      "tokens": 3165000
-    },
-    {
-      "cost": 21.38,
-      "tokens": 4945000
-    },
-    {
-      "cost": 8.13,
-      "tokens": 2329000
-    },
-    {
-      "cost": 16.62,
-      "tokens": 3826000
-    },
-    {
-      "cost": 16.97,
-      "tokens": 3765000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 5.25,
-      "tokens": 1250000
-    },
-    {
-      "cost": 14.25,
-      "tokens": 3301000
-    },
-    {
-      "cost": 21.3,
-      "tokens": 5480000
-    },
-    {
-      "cost": 21.55,
-      "tokens": 5238000
-    },
-    {
-      "cost": 12.0,
-      "tokens": 3321000
-    },
-    {
-      "cost": 25.4,
-      "tokens": 7103000
-    },
-    {
-      "cost": 6.08,
-      "tokens": 1652000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 14.64,
-      "tokens": 3250000
-    },
-    {
-      "cost": 8.85,
-      "tokens": 2120000
-    },
-    {
-      "cost": 13.07,
-      "tokens": 3508000
-    },
-    {
-      "cost": 25.76,
-      "tokens": 6473000
-    },
-    {
-      "cost": 25.55,
-      "tokens": 7388000
-    },
-    {
-      "cost": 3.83,
-      "tokens": 901000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 12.41,
-      "tokens": 3272000
-    },
-    {
-      "cost": 25.43,
-      "tokens": 7090000
-    },
-    {
-      "cost": 17.69,
-      "tokens": 4700000
-    },
-    {
-      "cost": 23.81,
-      "tokens": 5379000
-    },
-    {
-      "cost": 21.31,
-      "tokens": 6045000
-    },
-    {
-      "cost": 6.18,
-      "tokens": 1566000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 15.34,
-      "tokens": 4234000
-    },
-    {
-      "cost": 27.76,
-      "tokens": 6876000
-    },
-    {
-      "cost": 16.84,
-      "tokens": 4820000
-    },
-    {
-      "cost": 23.23,
-      "tokens": 5387000
-    },
-    {
-      "cost": 11.64,
-      "tokens": 2683000
-    },
-    {
-      "cost": 6.74,
-      "tokens": 1551000
-    },
-    {
-      "cost": 7.8,
-      "tokens": 2074000
-    },
-    {
-      "cost": 16.26,
-      "tokens": 4201000
-    },
-    {
-      "cost": 11.95,
-      "tokens": 2640000
-    },
-    {
-      "cost": 28.89,
-      "tokens": 7669000
-    },
-    {
-      "cost": 20.06,
-      "tokens": 5724000
-    },
-    {
-      "cost": 18.28,
-      "tokens": 5137000
-    },
-    {
-      "cost": 3.33,
-      "tokens": 791000
-    },
-    {
-      "cost": 0,
-      "tokens": 0
-    },
-    {
-      "cost": 21.69,
-      "tokens": 5165000
-    },
-    {
-      "cost": 18.33,
-      "tokens": 4200000
-    },
-    {
-      "cost": 28.64,
-      "tokens": 7010000
-    },
-    {
-      "cost": 19.33,
-      "tokens": 5041000
+    { "cost": 7.11, "tokens": 1639000 },
+    { "cost": 10.17, "tokens": 2288000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 4.74, "tokens": 1186000 },
+    { "cost": 5.1, "tokens": 1154000 },
+    { "cost": 8.56, "tokens": 2378000 },
+    { "cost": 5.73, "tokens": 1350000 },
+    { "cost": 10.72, "tokens": 3069000 },
+    { "cost": 2.17, "tokens": 625000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 7.64, "tokens": 1757000 },
+    { "cost": 5.96, "tokens": 1439000 },
+    { "cost": 13.21, "tokens": 3073000 },
+    { "cost": 10.9, "tokens": 2885000 },
+    { "cost": 8.81, "tokens": 2275000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 9.66, "tokens": 2337000 },
+    { "cost": 11.47, "tokens": 2887000 },
+    { "cost": 8.43, "tokens": 2323000 },
+    { "cost": 12.94, "tokens": 3067000 },
+    { "cost": 11.66, "tokens": 2993000 },
+    { "cost": 3.6, "tokens": 864000 },
+    { "cost": 1.54, "tokens": 383000 },
+    { "cost": 14.07, "tokens": 3245000 },
+    { "cost": 11.09, "tokens": 2470000 },
+    { "cost": 13.28, "tokens": 3632000 },
+    { "cost": 12.27, "tokens": 3451000 },
+    { "cost": 9.29, "tokens": 2495000 },
+    { "cost": 3.29, "tokens": 828000 },
+    { "cost": 4.64, "tokens": 1174000 },
+    { "cost": 13.8, "tokens": 3094000 },
+    { "cost": 14.37, "tokens": 3812000 },
+    { "cost": 18.1, "tokens": 5023000 },
+    { "cost": 9.39, "tokens": 2319000 },
+    { "cost": 14.31, "tokens": 3170000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 15.93, "tokens": 3648000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 18.36, "tokens": 5092000 },
+    { "cost": 18.23, "tokens": 4365000 },
+    { "cost": 12.17, "tokens": 2983000 },
+    { "cost": 18.78, "tokens": 5390000 },
+    { "cost": 8.65, "tokens": 2009000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 10.43, "tokens": 2297000 },
+    { "cost": 12.75, "tokens": 3134000 },
+    { "cost": 14.98, "tokens": 4295000 },
+    { "cost": 16.89, "tokens": 4325000 },
+    { "cost": 15.94, "tokens": 4261000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 5.4, "tokens": 1489000 },
+    { "cost": 12.89, "tokens": 3195000 },
+    { "cost": 8.61, "tokens": 2276000 },
+    { "cost": 8.04, "tokens": 1806000 },
+    { "cost": 10.33, "tokens": 2389000 },
+    { "cost": 12.42, "tokens": 2778000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 7.73, "tokens": 2173000 },
+    { "cost": 17.08, "tokens": 3935000 },
+    { "cost": 11.43, "tokens": 2792000 },
+    { "cost": 13.29, "tokens": 3038000 },
+    { "cost": 21.18, "tokens": 6131000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 13.27, "tokens": 3165000 },
+    { "cost": 21.38, "tokens": 4945000 },
+    { "cost": 8.13, "tokens": 2329000 },
+    { "cost": 16.62, "tokens": 3826000 },
+    { "cost": 16.97, "tokens": 3765000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 5.25, "tokens": 1250000 },
+    { "cost": 14.25, "tokens": 3301000 },
+    { "cost": 21.3, "tokens": 5480000 },
+    { "cost": 21.55, "tokens": 5238000 },
+    { "cost": 12.0, "tokens": 3321000 },
+    { "cost": 25.4, "tokens": 7103000 },
+    { "cost": 6.08, "tokens": 1652000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 14.64, "tokens": 3250000 },
+    { "cost": 8.85, "tokens": 2120000 },
+    { "cost": 13.07, "tokens": 3508000 },
+    { "cost": 25.76, "tokens": 6473000 },
+    { "cost": 25.55, "tokens": 7388000 },
+    { "cost": 3.83, "tokens": 901000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 12.41, "tokens": 3272000 },
+    { "cost": 25.43, "tokens": 7090000 },
+    { "cost": 17.69, "tokens": 4700000 },
+    { "cost": 23.81, "tokens": 5379000 },
+    { "cost": 21.31, "tokens": 6045000 },
+    { "cost": 6.18, "tokens": 1566000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 15.34, "tokens": 4234000 },
+    { "cost": 27.76, "tokens": 6876000 },
+    { "cost": 16.84, "tokens": 4820000 },
+    { "cost": 23.23, "tokens": 5387000 },
+    { "cost": 11.64, "tokens": 2683000 },
+    { "cost": 6.74, "tokens": 1551000 },
+    { "cost": 7.8, "tokens": 2074000 },
+    { "cost": 16.26, "tokens": 4201000 },
+    { "cost": 11.95, "tokens": 2640000 },
+    { "cost": 28.89, "tokens": 7669000 },
+    { "cost": 20.06, "tokens": 5724000 },
+    { "cost": 18.28, "tokens": 5137000 },
+    { "cost": 3.33, "tokens": 791000 },
+    { "cost": 0, "tokens": 0 },
+    { "cost": 21.69, "tokens": 5165000 },
+    { "cost": 18.33, "tokens": 4200000 },
+    { "cost": 28.64, "tokens": 7010000 },
+    { "cost": 19.33, "tokens": 5041000 }
+  ],
+  "workspaces": [
+    {
+      "name": "quest-log",
+      "days": [
+        { "cost": 3.59, "tokens": 828173 },
+        { "cost": 6.9, "tokens": 1554274 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.37, "tokens": 762519 },
+        { "cost": 5.69, "tokens": 1581573 },
+        { "cost": 3.7, "tokens": 871783 },
+        { "cost": 4.43, "tokens": 1267377 },
+        { "cost": 0.96, "tokens": 276176 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.38, "tokens": 776538 },
+        { "cost": 2.21, "tokens": 534188 },
+        { "cost": 8.42, "tokens": 1957998 },
+        { "cost": 7.04, "tokens": 1863827 },
+        { "cost": 2.92, "tokens": 753978 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 6.93, "tokens": 1744279 },
+        { "cost": 6.06, "tokens": 1670344 },
+        { "cost": 3.83, "tokens": 908108 },
+        { "cost": 6.24, "tokens": 1601606 },
+        { "cost": 1.5, "tokens": 360831 },
+        { "cost": 1.54, "tokens": 383000 },
+        { "cost": 14.07, "tokens": 3245000 },
+        { "cost": 5.87, "tokens": 1308175 },
+        { "cost": 6.9, "tokens": 1887329 },
+        { "cost": 8.36, "tokens": 2352310 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.29, "tokens": 828000 },
+        { "cost": 3.54, "tokens": 894779 },
+        { "cost": 7.52, "tokens": 1687031 },
+        { "cost": 6.48, "tokens": 1720788 },
+        { "cost": 5.15, "tokens": 1428028 },
+        { "cost": 9.39, "tokens": 2319000 },
+        { "cost": 8.07, "tokens": 1788029 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 12.61, "tokens": 2887725 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 10.94, "tokens": 3034011 },
+        { "cost": 11.44, "tokens": 2738913 },
+        { "cost": 12.17, "tokens": 2983000 },
+        { "cost": 5.94, "tokens": 1706457 },
+        { "cost": 3.73, "tokens": 866625 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 7.83, "tokens": 1924903 },
+        { "cost": 12.56, "tokens": 3601770 },
+        { "cost": 10.88, "tokens": 2786884 },
+        { "cost": 8.84, "tokens": 2363172 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.59, "tokens": 713272 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.21, "tokens": 849928 },
+        { "cost": 3.21, "tokens": 722346 },
+        { "cost": 10.33, "tokens": 2389000 },
+        { "cost": 10.2, "tokens": 2281207 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.78, "tokens": 781390 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 6.99, "tokens": 1706978 },
+        { "cost": 7.61, "tokens": 1739842 },
+        { "cost": 11.85, "tokens": 3430877 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 6.2, "tokens": 1478656 },
+        { "cost": 12.59, "tokens": 2912014 },
+        { "cost": 5.79, "tokens": 1659233 },
+        { "cost": 7.37, "tokens": 1695589 },
+        { "cost": 11.79, "tokens": 2616298 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.82, "tokens": 909956 },
+        { "cost": 5.03, "tokens": 1165515 },
+        { "cost": 17.45, "tokens": 4487625 },
+        { "cost": 11.39, "tokens": 2766510 },
+        { "cost": 4.6, "tokens": 1274378 },
+        { "cost": 16.09, "tokens": 4498829 },
+        { "cost": 3.33, "tokens": 903614 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.7, "tokens": 822505 },
+        { "cost": 5.6, "tokens": 1342015 },
+        { "cost": 6.96, "tokens": 1868971 },
+        { "cost": 12.91, "tokens": 3241697 },
+        { "cost": 8.27, "tokens": 2391741 },
+        { "cost": 2.23, "tokens": 525457 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 5.94, "tokens": 1565130 },
+        { "cost": 8.29, "tokens": 2311165 },
+        { "cost": 6.38, "tokens": 1694558 },
+        { "cost": 9.7, "tokens": 2191017 },
+        { "cost": 15.94, "tokens": 4521621 },
+        { "cost": 3.07, "tokens": 777071 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 11.44, "tokens": 3156345 },
+        { "cost": 16.58, "tokens": 4107079 },
+        { "cost": 8.3, "tokens": 2376963 },
+        { "cost": 13.46, "tokens": 3121406 },
+        { "cost": 11.64, "tokens": 2683000 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 7.8, "tokens": 2074000 },
+        { "cost": 5.81, "tokens": 1502482 },
+        { "cost": 3.53, "tokens": 779759 },
+        { "cost": 15.11, "tokens": 4013281 },
+        { "cost": 10.14, "tokens": 2892688 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.61, "tokens": 381227 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 8.09, "tokens": 1926771 },
+        { "cost": 13.6, "tokens": 3115191 },
+        { "cost": 21.68, "tokens": 5306760 },
+        { "cost": 9.56, "tokens": 2493436 }
+      ]
+    },
+    {
+      "name": "billing-api",
+      "days": [
+        { "cost": 3.52, "tokens": 810827 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.84, "tokens": 711766 },
+        { "cost": 1.73, "tokens": 391481 },
+        { "cost": 2.13, "tokens": 591171 },
+        { "cost": 2.03, "tokens": 478217 },
+        { "cost": 6.29, "tokens": 1801623 },
+        { "cost": 0.74, "tokens": 212845 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 4.26, "tokens": 980462 },
+        { "cost": 2.54, "tokens": 612486 },
+        { "cost": 3.02, "tokens": 703471 },
+        { "cost": 2.67, "tokens": 706951 },
+        { "cost": 3.59, "tokens": 927679 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.37, "tokens": 652656 },
+        { "cost": 3.44, "tokens": 815082 },
+        { "cost": 3.11, "tokens": 799268 },
+        { "cost": 1.1, "tokens": 263496 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 5.22, "tokens": 1161825 },
+        { "cost": 3.61, "tokens": 986605 },
+        { "cost": 2.66, "tokens": 747794 },
+        { "cost": 5.9, "tokens": 1584347 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 5.07, "tokens": 1135603 },
+        { "cost": 6.82, "tokens": 1807968 },
+        { "cost": 7.81, "tokens": 2168679 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 4.01, "tokens": 888690 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.32, "tokens": 760275 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 7.42, "tokens": 2057989 },
+        { "cost": 3.57, "tokens": 854716 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 11.27, "tokens": 3233637 },
+        { "cost": 2.78, "tokens": 646650 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 5.63, "tokens": 1240428 },
+        { "cost": 4.92, "tokens": 1209097 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 6.01, "tokens": 1538116 },
+        { "cost": 7.1, "tokens": 1897828 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.81, "tokens": 775728 },
+        { "cost": 8.33, "tokens": 2066431 },
+        { "cost": 3.14, "tokens": 829359 },
+        { "cost": 2.65, "tokens": 594945 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.54, "tokens": 713438 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.23, "tokens": 544848 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.11, "tokens": 899563 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.4, "tokens": 811346 },
+        { "cost": 6.54, "tokens": 1512964 },
+        { "cost": 2.34, "tokens": 669767 },
+        { "cost": 4.35, "tokens": 1001975 },
+        { "cost": 5.18, "tokens": 1148702 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.87, "tokens": 665871 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 7.39, "tokens": 1797072 },
+        { "cost": 4.6, "tokens": 1273158 },
+        { "cost": 3.07, "tokens": 859433 },
+        { "cost": 1.51, "tokens": 411569 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 4.97, "tokens": 1103087 },
+        { "cost": 3.25, "tokens": 777985 },
+        { "cost": 3.65, "tokens": 979416 },
+        { "cost": 7.36, "tokens": 1850216 },
+        { "cost": 5.13, "tokens": 1484368 },
+        { "cost": 0.47, "tokens": 109678 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 13.97, "tokens": 3894131 },
+        { "cost": 5.11, "tokens": 1357408 },
+        { "cost": 8.92, "tokens": 2014913 },
+        { "cost": 5.37, "tokens": 1523379 },
+        { "cost": 1.83, "tokens": 464739 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.9, "tokens": 1077655 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 5.74, "tokens": 1642039 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 6.74, "tokens": 1551000 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 4.92, "tokens": 1271306 },
+        { "cost": 4.24, "tokens": 936579 },
+        { "cost": 5.45, "tokens": 1445872 },
+        { "cost": 6.22, "tokens": 1773763 },
+        { "cost": 8.83, "tokens": 2481056 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 5.55, "tokens": 1320519 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 6.96, "tokens": 1703240 },
+        { "cost": 5.62, "tokens": 1465858 }
+      ]
+    },
+    {
+      "name": "docs-refresh",
+      "days": [
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.61, "tokens": 136314 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.74, "tokens": 205256 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.22, "tokens": 63793 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.45, "tokens": 109413 },
+        { "cost": 1.15, "tokens": 267524 },
+        { "cost": 1.19, "tokens": 314222 },
+        { "cost": 1.71, "tokens": 440591 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.44, "tokens": 867000 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.42, "tokens": 573926 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.39, "tokens": 910653 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.21, "tokens": 271366 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.53, "tokens": 702812 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.22, "tokens": 771371 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.57, "tokens": 449906 },
+        { "cost": 1.24, "tokens": 287149 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.85, "tokens": 189854 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 17.08, "tokens": 3935000 },
+        { "cost": 0.96, "tokens": 235188 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.9, "tokens": 550492 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.57, "tokens": 373331 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.03, "tokens": 236718 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.78, "tokens": 411790 },
+        { "cost": 1.63, "tokens": 420472 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.06, "tokens": 234417 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.46, "tokens": 659613 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 4.94, "tokens": 1428038 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.0, "tokens": 527913 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 5.74, "tokens": 1422255 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.96, "tokens": 433897 },
+        { "cost": 2.03, "tokens": 537904 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 4.23, "tokens": 1189452 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.03, "tokens": 722088 },
+        { "cost": 4.73, "tokens": 1084809 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 }
+      ]
+    },
+    {
+      "name": "infra",
+      "days": [
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.66, "tokens": 597412 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.9, "tokens": 474234 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.25, "tokens": 72186 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.76, "tokens": 182913 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.25, "tokens": 769884 },
+        { "cost": 1.95, "tokens": 500788 },
+        { "cost": 0.63, "tokens": 151835 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.25, "tokens": 341405 },
+        { "cost": 1.25, "tokens": 350896 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.07, "tokens": 283244 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.23, "tokens": 493281 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 4.8, "tokens": 1056572 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.68, "tokens": 663668 },
+        { "cost": 1.4, "tokens": 369751 },
+        { "cost": 1.33, "tokens": 298855 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.22, "tokens": 496793 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.41, "tokens": 678172 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.25, "tokens": 304986 },
+        { "cost": 3.15, "tokens": 720553 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.43, "tokens": 340044 },
+        { "cost": 1.54, "tokens": 356747 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.77, "tokens": 674418 },
+        { "cost": 1.5, "tokens": 413970 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.24, "tokens": 336817 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.26, "tokens": 60951 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 5.44, "tokens": 1346666 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 5.19, "tokens": 1202767 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.0, "tokens": 797011 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 5.22, "tokens": 1466492 },
+        { "cost": 0.77, "tokens": 183357 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.71, "tokens": 408174 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.61, "tokens": 418837 }
+      ]
+    },
+    {
+      "name": "mobile-app",
+      "days": [
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.53, "tokens": 577605 },
+        { "cost": 4.32, "tokens": 1250068 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.1, "tokens": 501667 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.87, "tokens": 891718 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.03, "tokens": 701077 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 6.24, "tokens": 1744738 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.98, "tokens": 662627 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 4.76, "tokens": 1196992 },
+        { "cost": 7.21, "tokens": 2083853 },
+        { "cost": 0.87, "tokens": 204914 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 4.47, "tokens": 1178957 },
+        { "cost": 3.17, "tokens": 884704 },
+        { "cost": 6.2, "tokens": 1648034 },
+        { "cost": 3.93, "tokens": 887302 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.28, "tokens": 324190 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.3, "tokens": 371321 },
+        { "cost": 4.58, "tokens": 1062827 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.71, "tokens": 698970 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.3, "tokens": 874932 },
+        { "cost": 2.24, "tokens": 640177 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.95, "tokens": 226416 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 3.31, "tokens": 787448 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 }
+      ]
+    },
+    {
+      "name": "data-pipeline",
+      "days": [
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.62, "tokens": 144007 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.59, "tokens": 152752 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 9.66, "tokens": 2337000 },
+        { "cost": 1.1, "tokens": 275721 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.36, "tokens": 91338 },
+        { "cost": 0.37, "tokens": 87838 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.52, "tokens": 416661 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.1, "tokens": 279221 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.61, "tokens": 723481 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.9, "tokens": 208576 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.42, "tokens": 693230 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.88, "tokens": 464901 },
+        { "cost": 0.86, "tokens": 226962 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.25, "tokens": 520022 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.22, "tokens": 571903 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.3, "tokens": 359494 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.93, "tokens": 427364 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0.73, "tokens": 184095 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.26, "tokens": 285768 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.5, "tokens": 429677 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.82, "tokens": 728242 },
+        { "cost": 2.22, "tokens": 489765 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 1.46, "tokens": 417372 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 0, "tokens": 0 },
+        { "cost": 2.54, "tokens": 662869 }
+      ]
     }
   ],
   "budget": {

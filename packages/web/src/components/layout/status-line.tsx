@@ -87,8 +87,7 @@ function StatusLine(): React.JSX.Element {
     <footer className='flex h-cell shrink-0 gap-cells-2 whitespace-pre'>
       <span className='flex min-w-0 flex-1 select-none text-border'>
         <span className='w-cell shrink-0'>└</span>
-        <Rule nav />
-        <Rule start='┴' />
+        <Rule />
       </span>
       <span
         className={Format.tone(status.tone)}

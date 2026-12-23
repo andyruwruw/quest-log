@@ -1,0 +1,97 @@
+{
+  "quests": [
+    {
+      "id": "quest-log",
+      "name": "quest-log",
+      "members": [
+        { "kind": "dir", "key": "~/Documents/Github/quest-log" },
+        { "kind": "session", "key": "a1f3" }
+      ],
+      "createdAt": "2026-08-24T09:00:00Z",
+      "lastActivity": "2026-12-18T10:06:00Z"
+    },
+    {
+      "id": "billing-api",
+      "name": "billing-api",
+      "members": [
+        { "kind": "dir", "key": "~/Documents/Github/billing-api" },
+        { "kind": "session", "key": "9c0e" }
+      ],
+      "createdAt": "2026-08-24T09:00:00Z",
+      "lastActivity": "2026-12-18T09:58:00Z"
+    },
+    {
+      "id": "docs-refresh",
+      "name": "docs-refresh",
+      "members": [
+        { "kind": "dir", "key": "~/Documents/Github/docs" }
+      ],
+      "createdAt": "2026-09-02T09:00:00Z",
+      "lastActivity": "2026-12-18T09:35:00Z"
+    },
+    {
+      "id": "infra",
+      "name": "infra",
+      "members": [
+        { "kind": "dir", "key": "~/Documents/Github/infra" },
+        { "kind": "workspace", "key": "cmux:ops" }
+      ],
+      "createdAt": "2026-08-24T09:00:00Z",
+      "lastActivity": "2026-12-18T10:01:00Z"
+    },
+    {
+      "id": "mobile-app",
+      "name": "mobile-app",
+      "members": [
+        { "kind": "dir", "key": "~/Documents/Github/mobile-app" }
+      ],
+      "createdAt": "2026-10-29T09:00:00Z",
+      "lastActivity": "2026-12-18T07:55:00Z"
+    },
+    {
+      "id": "data-pipeline",
+      "name": "data-pipeline",
+      "members": [
+        { "kind": "dir", "key": "~/Documents/Github/data-pipeline" }
+      ],
+      "createdAt": "2026-09-14T09:00:00Z",
+      "lastActivity": "2026-12-17T22:10:00Z"
+    },
+    {
+      "id": "auth-spike",
+      "name": "auth-spike",
+      "members": [
+        { "kind": "dir", "key": "~/Documents/Github/auth-spike" }
+      ],
+      "createdAt": "2026-11-20T09:00:00Z",
+      "lastActivity": "2026-12-03T15:00:00Z",
+      "archivedAt": "2026-12-17T15:00:00Z"
+    },
+    {
+      "id": "old-landing",
+      "name": "old-landing",
+      "members": [
+        { "kind": "dir", "key": "~/Documents/Github/landing" }
+      ],
+      "createdAt": "2026-09-01T09:00:00Z",
+      "lastActivity": "2026-11-12T10:00:00Z",
+      "archivedAt": "2026-11-26T10:00:00Z"
+    }
+  ],
+  "links": [
+    { "itemId": "i-3", "state": "open", "checks": "pass", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-8", "state": "merged", "checks": "pass", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-9", "state": "open", "checks": "pending", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-12", "state": "open", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-14", "state": "merged", "checks": "pass", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-15", "state": "draft", "checks": "fail", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-20", "state": "open", "checks": "pass", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-23", "state": "open", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-25", "state": "open", "checks": "fail", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-28", "state": "closed", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-30", "state": "open", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-32", "state": "open", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-34", "state": "open", "fetchedAt": "2026-12-18T10:05:00Z" },
+    { "itemId": "i-36", "state": "open", "fetchedAt": "2026-12-18T10:05:00Z" }
+  ]
+}

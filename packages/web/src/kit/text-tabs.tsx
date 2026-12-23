@@ -51,6 +51,7 @@ function TextTabs({ tabs }: TextTabsProps): React.JSX.Element {
   return (
     <nav
       aria-label='Tabs'
+      data-tabs
       className='flex h-cell gap-cells-2 whitespace-pre pb-[var(--ql-cell-height)] box-content'>
       {tabs.map((tab: TextTab): React.JSX.Element => (
         <NavLink

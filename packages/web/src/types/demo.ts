@@ -49,6 +49,21 @@ export interface DayUsage {
 }
 
 /**
+ * Daily spend and tokens for one workspace.
+ */
+export interface WorkspaceUsage {
+  /**
+   * Workspace name.
+   */
+  name: string;
+
+  /**
+   * Days, oldest first, the last entry today.
+   */
+  days: DayUsage[];
+}
+
+/**
  * Spend attributed to one quest.
  */
 export interface QuestSpend {
@@ -118,6 +133,11 @@ export interface DemoUsage {
   days?: DayUsage[];
 
   /**
+   * Spend and tokens per day for each workspace, aligned with `days`.
+   */
+  workspaces?: WorkspaceUsage[];
+
+  /**
    * Limits offered by the plugin and by the server, in USD per month.
    */
   limit?: {
@@ -145,6 +165,167 @@ export interface DemoUsage {
 }
 
 /**
+ * One selector that puts items in a quest, such as a directory.
+ */
+export interface QuestMember {
+  /**
+   * Member kind, such as `dir` or `session`.
+   */
+  kind: string;
+
+  /**
+   * Key the kind matches on, such as a path.
+   */
+  key: string;
+}
+
+/**
+ * A quest: a unit of work items are grouped under.
+ */
+export interface Quest {
+  /**
+   * Quest id.
+   */
+  id: string;
+
+  /**
+   * Display name.
+   */
+  name: string;
+
+  /**
+   * Selectors that route items here.
+   */
+  members: QuestMember[];
+
+  /**
+   * ISO timestamp of creation.
+   */
+  createdAt: string;
+
+  /**
+   * ISO timestamp of the newest item.
+   */
+  lastActivity: string;
+
+  /**
+   * ISO timestamp the quest was archived, when it was.
+   */
+  archivedAt?: string;
+}
+
+/**
+ * Check status of a pull request.
+ */
+export type CheckState = 'pass' | 'fail' | 'pending';
+
+/**
+ * Live state a link resolver cached for a link item.
+ */
+export interface LinkState {
+  /**
+   * Link item id.
+   */
+  itemId: string;
+
+  /**
+   * State such as `open`, `draft`, `merged`, or `closed`.
+   */
+  state: string;
+
+  /**
+   * Check status, for pull requests.
+   */
+  checks?: CheckState;
+
+  /**
+   * ISO timestamp of the last resolve.
+   */
+  fetchedAt: string;
+}
+
+/**
+ * Demo quests fixture shape.
+ */
+export interface DemoQuests {
+  /**
+   * Quests, archived included.
+   */
+  quests: Quest[];
+
+  /**
+   * Resolved link state.
+   */
+  links: LinkState[];
+}
+
+/**
+ * State of an agent session: working, blocked on the user, open but quiet,
+ * or closed.
+ */
+export type SessionStatus = 'running' | 'waiting' | 'idle' | 'ended';
+
+/**
+ * One agent session in a quest.
+ */
+export interface SessionRecord {
+  /**
+   * Short session id.
+   */
+  id: string;
+
+  /**
+   * Quest the session works in.
+   */
+  questId: string;
+
+  /**
+   * Agent name.
+   */
+  agent: string;
+
+  /**
+   * Model family.
+   */
+  model: string;
+
+  /**
+   * Status.
+   */
+  status: SessionStatus;
+
+  /**
+   * What the session is working on.
+   */
+  task: string;
+
+  /**
+   * ISO timestamp the session started.
+   */
+  startedAt: string;
+
+  /**
+   * ISO timestamp of its last activity.
+   */
+  lastActive: string;
+
+  /**
+   * Tokens used.
+   */
+  tokens: number;
+
+  /**
+   * Cost in dollars.
+   */
+  cost: number;
+
+  /**
+   * Context window used, in percent, while the session is open.
+   */
+  contextPct?: number;
+}
+
+/**
  * Status of a work board row or agent.
  */
 export type WorkStatus = 'done' | 'running' | 'pending' | 'error';
@@ -157,6 +338,11 @@ export interface WorkItem {
    * Row id.
    */
   id: string;
+
+  /**
+   * Quest the row belongs to.
+   */
+  questId: string;
 
   /**
    * Title.

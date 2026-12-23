@@ -4,7 +4,6 @@ module.exports = {
   theme: {
     extend: {
       width: {
-        nav: 'var(--ql-nav-width)',
         cell: 'var(--ql-cell-width)',
       },
       height: {

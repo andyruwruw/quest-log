@@ -12,7 +12,7 @@ import {
   useSettings,
 } from '../../app/settings-context';
 import { useKeyNav } from '../../hooks/use-key-nav';
-import NavRail from './nav-rail';
+import NavTabs from './nav-tabs';
 import Rule from '../../kit/rule';
 import VRule from '../../kit/v-rule';
 import StatusLine from './status-line';
@@ -34,9 +34,10 @@ interface AppShellProps {
 }
 
 /**
- * Shell body: a box-drawn frame around the sidebar of shown pages and the
- * routed page, its bottom edge carrying the status line. Hidden pages are not routed; their paths fall back to the first
- * shown page.
+ * Shell body: a box-drawn frame around the routed page, its top edge
+ * carrying the tabs of shown pages and its bottom edge the status line.
+ * Hidden pages are not routed; their paths fall back to the first shown
+ * page.
  *
  * @returns {React.JSX.Element} The rendered body.
  */
@@ -51,15 +52,15 @@ function ShellBody(): React.JSX.Element {
 
   return (
     <div className='flex h-screen w-screen flex-col overflow-hidden bg-background p-window'>
-      <div className='flex h-cell shrink-0 select-none whitespace-pre text-border'>
-        <span className='w-cell shrink-0'>┌</span>
-        <Rule nav />
-        <Rule start='┬' />
-        <span className='w-cell shrink-0'>┐</span>
-      </div>
+      <header className='flex h-cell shrink-0 gap-cells-2 whitespace-pre'>
+        <span className='shrink-0 select-none text-border'>┌─</span>
+        <NavTabs pages={shown} />
+        <span className='flex min-w-0 flex-1 select-none text-border'>
+          <Rule />
+          <span className='w-cell shrink-0'>┐</span>
+        </span>
+      </header>
       <div className='flex min-h-0 flex-1'>
-        <VRule />
-        <NavRail pages={shown} />
         <VRule />
         <main className='min-h-0 min-w-0 flex-1 overflow-auto px-cell'>
           <Routes>

@@ -1,5 +1,6 @@
 // Packages
 import React from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 // Local Imports
 import { useSettings } from '../../app/settings-context';
@@ -9,14 +10,14 @@ import ProgressBar from '../../kit/charts/progress-bar';
 import TextBlock from '../../kit/text-block';
 import TextLine from '../../kit/text-line';
 import PeriodCard from './period-card';
+import { UsagePeriods } from './usage-periods';
+import WorkspaceTable from './workspace-table';
 
 // Types
 import type { SettingValue } from '../../app/settings-schema';
-import type {
-  Paint,
-  Threshold,
-} from '../../helpers/paint';
+import type { Threshold } from '../../helpers/paint';
 import type { DemoUsage } from '../../types/demo';
+import type { Period } from './usage-periods';
 
 /**
  * Limit colors: accent below 75%, warning to 90%, error beyond.
@@ -24,54 +25,6 @@ import type { DemoUsage } from '../../types/demo';
 const LIMIT_THRESHOLDS: Threshold[] = [
   { at: 0.75, color: 'warn' },
   { at: 0.9, color: 'error' },
-];
-
-/**
- * A period card: its label, day count (all days when undefined), and color.
- */
-interface Period {
-  /**
-   * Label.
-   */
-  label: string;
-
-  /**
-   * Days in the period.
-   */
-  count?: number;
-
-  /**
-   * Bar and total color.
-   */
-  color: Paint;
-}
-
-/**
- * The second card's period for a `usage.periods.second` value: the last 90
- * days, month to date, or the last 30 days.
- *
- * @param {SettingValue | undefined} value - Setting value.
- * @returns {Omit<Period, 'color'>} Label and day count.
- */
-const secondPeriod = (value: SettingValue | undefined): Omit<Period, 'color'> => {
-  if (value === '90d') {
-    return { label: '90d', count: 90 };
-  }
-  return value === 'mtd' ? { label: 'mtd', count: new Date().getDate() } : { label: '30d', count: 30 };
-};
-
-/**
- * Period cards, longest first: all time, the configured second period,
- * 14 days, and 7 days.
- *
- * @param {SettingValue | undefined} second - `usage.periods.second`.
- * @returns {Period[]} Periods.
- */
-const periods = (second: SettingValue | undefined): Period[] => [
-  { label: 'all time', color: '#a78bfa' },
-  { ...secondPeriod(second), color: '#4ade80' },
-  { label: '14d', count: 14, color: '#60a5fa' },
-  { label: '7d', count: 7, color: '#f472b6' },
 ];
 
 /**
@@ -101,7 +54,8 @@ const limitFor = (data: DemoUsage, source: SettingValue | undefined, amount: Set
 };
 
 /**
- * Usage overview: this month against the limit, then a card per period.
+ * Usage overview: this month against the limit, a card per period, then
+ * every workspace over one period, the second card's by default.
  *
  * @param {UsageOverviewProps} props - Component props.
  * @returns {React.JSX.Element} The rendered tab.
@@ -113,6 +67,9 @@ function UsageOverview({ data }: UsageOverviewProps): React.JSX.Element {
   const spent = data.budget.spent;
   const ratio = limit && limit > 0 ? spent / limit : 1;
   const days = data.days ?? [];
+  const periods = UsagePeriods.list(get('usage.periods.second'));
+  const [params] = useSearchParams();
+  const selected = periods.find((p: Period): boolean => p.id === params.get('period')) ?? periods[1];
 
   return (
     <div>
@@ -141,18 +98,24 @@ function UsageOverview({ data }: UsageOverviewProps): React.JSX.Element {
       {days.length > 0
         ? (
           <div className='grid grid-cols-4 gap-cells-4'>
-            {periods(get('usage.periods.second')).map((period: Period): React.JSX.Element => (
+            {periods.map((period: Period): React.JSX.Element => (
               <PeriodCard
-                key={period.label}
+                key={period.id}
                 color={period.color}
                 count={period.count}
                 days={days}
                 label={period.label}
-                testId={`period-${period.label.replace(' ', '-')}`} />
+                testId={`period-${period.id}`} />
             ))}
           </div>
         )
         : <TextLine>no daily usage yet</TextLine>}
+      {data.workspaces && data.workspaces.length > 0 && selected && (
+        <WorkspaceTable
+          periods={periods}
+          selected={selected}
+          workspaces={data.workspaces} />
+      )}
     </div>
   );
 }

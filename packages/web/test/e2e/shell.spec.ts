@@ -17,13 +17,13 @@ test('redirects to the first page', async ({ page }) => {
   await expect(page.getByTestId('nav-overview')).toHaveText('overview');
 });
 
-test('nav lists every page one line each', async ({ page }) => {
+test('page tabs run along the top edge, one line each', async ({ page }) => {
   await page.goto('/overview');
   for (const id of PAGE_IDS) {
     const link = page.getByTestId(`nav-${id}`);
     await expect(link).toBeVisible();
     const box = await link.boundingBox();
-    expect(box?.height ?? 0).toBe(17);
+    expect([box?.y, box?.height]).toEqual([2, 21]);
   }
 });
 
@@ -65,15 +65,15 @@ test('all text can be selected', async ({ page }) => {
 test('keyboard moves the cursor with WASD, arrows, Enter and Backspace', async ({ page }) => {
   await page.goto('/overview');
   await expect(page.getByTestId('nav-overview')).toBeFocused();
-  await page.keyboard.press('s');
-  await expect(page).toHaveURL(/\/projects$/);
-  await expect(page.getByTestId('nav-projects')).toBeFocused();
-  await page.keyboard.press('ArrowDown');
-  await expect(page).toHaveURL(/\/sessions$/);
-  await page.keyboard.press('w');
-  await expect(page).toHaveURL(/\/projects$/);
-  await expect(page.getByTestId('project-row')).toHaveCount(4);
   await page.keyboard.press('d');
+  await expect(page).toHaveURL(/\/projects\/quest-log\/sessions$/);
+  await expect(page.getByTestId('nav-projects')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/:\d+\/sessions$/);
+  await page.keyboard.press('a');
+  await expect(page).toHaveURL(/\/projects\/quest-log\/sessions$/);
+  await expect(page.getByTestId('project-row')).toHaveCount(6);
+  await page.keyboard.press('s');
   await expect(page.getByTestId('project-row').nth(0)).toBeFocused();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByTestId('project-row').nth(1)).toBeFocused();
@@ -81,7 +81,7 @@ test('keyboard moves the cursor with WASD, arrows, Enter and Backspace', async (
   await expect(page.getByTestId('nav-projects')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByTestId('project-row').nth(0)).toBeFocused();
-  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowUp');
   await expect(page.getByTestId('nav-projects')).toBeFocused();
 });
 
@@ -131,25 +131,18 @@ test('settings search filters, and the keyboard edits values', async ({ page }) 
   await expect(page.getByTestId('settings-json')).toContainText('"appearance.clock": "12h"');
 });
 
-test('frame lines join at the sidebar column', async ({ page }) => {
+test('frame corners and rails meet around the page', async ({ page }) => {
   await page.goto('/overview');
   const frame = await page.evaluate(() => {
-    const left = (el: Element | undefined): number => Math.round(el?.getBoundingClientRect().left ?? -1);
     const [top, middle, bottom] = [...(document.querySelector('#root > div')?.children ?? [])];
-    const topParts = [...(top?.children ?? [])];
-    const bottomParts = [...(bottom?.firstElementChild?.children ?? [])];
     const rails = [...(middle?.children ?? [])].filter((el: Element) => el.textContent?.startsWith('│'));
     return {
-      corners: [topParts[0]?.textContent, topParts.at(-1)?.textContent, bottomParts[0]?.textContent, bottom?.lastElementChild?.textContent?.trim()],
-      junctions: [topParts[2]?.textContent?.[0], bottomParts[2]?.textContent?.[0]],
-      junctionX: [left(topParts[2]), left(bottomParts[2])],
-      rails: rails.map((el: Element) => left(el)),
+      corners: [top?.firstElementChild?.textContent, top?.lastElementChild?.textContent?.at(-1), bottom?.firstElementChild?.textContent?.[0], bottom?.lastElementChild?.textContent?.trim()],
+      rails: rails.map((el: Element) => Math.round(el.getBoundingClientRect().left)),
     };
   });
-  expect(frame.corners).toEqual(['┌', '┐', '└', '─┘']);
-  expect(frame.junctions).toEqual(['┬', '┴']);
-  expect(frame.junctionX).toEqual([2 + 11 * 8, 2 + 11 * 8]);
-  expect(frame.rails.slice(0, 2)).toEqual([2, 2 + 11 * 8]);
+  expect(frame.corners).toEqual(['┌─', '┐', '└', '─┘']);
+  expect(frame.rails).toEqual([2, 2560 - 2 - 10]);
 });
 
 test('overview pins asks to the top', async ({ page }) => {
@@ -171,12 +164,12 @@ test('text sits on the terminal cell grid', async ({ page }) => {
     const style = getComputedStyle(document.body);
     return { size: style.fontSize, line: style.lineHeight, family: style.fontFamily };
   });
-  expect(body).toEqual({ size: '13px', line: '17px', family: '"JetBrains Mono", monospace' });
-  await expect.poll(() => page.evaluate(() => document.fonts.check('13px "JetBrains Mono"'))).toBe(true);
+  expect(body).toEqual({ size: '16px', line: '21px', family: '"JetBrains Mono", monospace' });
+  await expect.poll(() => page.evaluate(() => document.fonts.check('16px "JetBrains Mono"'))).toBe(true);
   const row = await page.getByTestId('overview-item').first().boundingBox();
-  expect(row?.height).toBe(17);
+  expect(row?.height).toBe(21);
   const time = await page.getByTestId('overview-item').first().locator(':scope > span').first().boundingBox();
-  expect(time?.width).toBe(40);
+  expect(time?.width).toBe(50);
 });
 
 test('box-drawing and block glyphs are one cell wide', async ({ page }) => {
@@ -187,7 +180,7 @@ test('box-drawing and block glyphs are one cell wide', async ({ page }) => {
     if (!ctx) {
       return [];
     }
-    ctx.font = '13px "JetBrains Mono"';
+    ctx.font = '16px "JetBrains Mono"';
     return ['a', '─', '│', '┼', '█', '▁', '▏', '▖', '▙', '▟'].map((c: string) => ctx.measureText(c.repeat(10)).width);
   });
   for (const w of widths) {
@@ -206,20 +199,33 @@ for (const id of PAGE_IDS) {
   });
 }
 
-test('usage tabs switch with left and right, and periods light the newest days', async ({ page }) => {
+test('usage menu opens sections, and periods light the newest days', async ({ page }) => {
   await page.goto('/usage');
   await expect(page).toHaveURL(/\/usage\/overview$/);
   await expect(page.getByTestId('limit-text')).toHaveText('$412.30/$1,500.00 (27%)');
   await expect(page.getByTestId('period-7d')).toContainText('/7 active');
+  const menu = page.getByTestId('usage-menu');
+  await expect(menu).toHaveText(['overview', 'workspaces', 'info', 'settings']);
   await page.getByTestId('nav-usage').focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.getByTestId('tab-overview')).toBeFocused();
-  await page.keyboard.press('d');
+  await page.keyboard.press('ArrowDown');
+  await expect(menu.nth(0)).toBeFocused();
+  await page.keyboard.press('s');
+  await expect(menu.nth(1)).toBeFocused();
+  await expect(page).toHaveURL(/\/usage\/overview$/);
+  await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/usage\/workspaces$/);
-  await expect(page.getByTestId('tab-workspaces')).toBeFocused();
-  await page.keyboard.press('ArrowLeft');
-  await page.keyboard.press('ArrowLeft');
+  await expect(menu.nth(1)).toHaveAttribute('aria-current', 'true');
+  await page.keyboard.press('Backspace');
   await expect(page.getByTestId('nav-usage')).toBeFocused();
+});
+
+test('period charts fill their cards', async ({ page }) => {
+  await page.goto('/usage/overview');
+  for (const id of ['all-time', '7d']) {
+    const card = await page.getByTestId(`period-${id}`).boundingBox();
+    const chart = await page.getByTestId(`period-${id}-chart`).boundingBox();
+    expect((card?.width ?? 0) - (chart?.width ?? 0)).toBeLessThan(10);
+  }
 });
 
 test('hovering a period bar shows its date and cost', async ({ page }) => {
@@ -238,4 +244,74 @@ test('rows highlight on hover', async ({ page }) => {
   const before = await row.evaluate((el: Element) => getComputedStyle(el).backgroundColor);
   await row.hover();
   await expect.poll(() => row.evaluate((el: Element) => getComputedStyle(el).backgroundColor)).not.toBe(before);
+});
+
+test('workspace table covers the second period and switches from its title line', async ({ page }) => {
+  await page.goto('/usage/overview');
+  const rows = page.getByTestId('workspace-row');
+  await expect(rows).toHaveCount(6);
+  await expect(rows.first()).toContainText('quest-log');
+  await expect(page.getByTestId('period-tab-30d')).toHaveAttribute('aria-current', 'true');
+  await page.getByTestId('period-tab-7d').click();
+  await page.getByTestId('period-tab-7d').click();
+  await expect(page).toHaveURL(/\?period=7d$/);
+  await expect(page.getByTestId('period-tab-7d')).toHaveAttribute('aria-current', 'true');
+  await expect(rows.first()).toContainText('/7');
+});
+
+test('a tab group is one stop: down reaches the period switch, right changes period', async ({ page }) => {
+  await page.goto('/usage/overview');
+  await expect(page.getByTestId('workspace-row')).toHaveCount(6);
+  await page.getByTestId('nav-usage').focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByTestId('usage-menu').nth(0)).toBeFocused();
+  for (let i = 0; i < 4; i++) {
+    await page.keyboard.press('ArrowDown');
+  }
+  await expect(page.getByTestId('period-tab-30d')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/\?period=14d$/);
+  await expect(page.getByTestId('period-tab-14d')).toHaveAttribute('aria-current', 'true');
+  await expect(page.getByTestId('workspace-row').first()).toContainText('/14');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByTestId('workspace-row').first()).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(page.getByTestId('period-tab-14d')).toBeFocused();
+});
+
+test('projects menu opens a project on the second click and keeps the tab', async ({ page }) => {
+  await page.goto('/projects');
+  await expect(page).toHaveURL(/\/projects\/quest-log\/sessions$/);
+  const detail = page.getByTestId('project-detail');
+  await expect(detail).toContainText('quest-log');
+  const billing = page.getByTestId('project-row').filter({ hasText: 'billing-api' });
+  await billing.click();
+  await expect(page).toHaveURL(/\/projects\/quest-log\/sessions$/);
+  await billing.click();
+  await expect(page).toHaveURL(/\/projects\/billing-api\/sessions$/);
+  await expect(detail).toContainText('dir ~/Documents/Github/billing-api');
+  await expect(page.getByTestId('session-row')).toHaveCount(3);
+  await expect(page.getByTestId('session-row').first()).toContainText('waiting');
+  const prs = page.getByTestId('tab-prs');
+  await prs.click();
+  await prs.click();
+  await expect(page).toHaveURL(/\/projects\/billing-api\/prs$/);
+  await expect(page.getByTestId('pr-row')).toHaveCount(3);
+  await expect(page.getByTestId('pr-row').filter({ hasText: '#483' })).toContainText('failing');
+  const docs = page.getByTestId('project-row').filter({ hasText: 'docs-refresh' });
+  await docs.click();
+  await docs.click();
+  await expect(page).toHaveURL(/\/projects\/docs-refresh\/prs$/);
+});
+
+test('project tabs list links, asks and todos', async ({ page }) => {
+  await page.goto('/projects/billing-api/links');
+  await expect(page.getByTestId('link-row')).toHaveCount(2);
+  await expect(page.getByTestId('link-row').first()).toContainText('sentry.example');
+  await page.goto('/projects/billing-api/todos');
+  await expect(page.getByTestId('ask-row')).toContainText('Retry webhooks 5 times or 3?');
+  await expect(page.getByTestId('todo-row')).toHaveCount(3);
+  await expect(page.getByTestId('todo-row').first()).toContainText('error');
+  await page.goto('/projects/nope/prs');
+  await expect(page).toHaveURL(/\/projects\/quest-log\/prs$/);
 });

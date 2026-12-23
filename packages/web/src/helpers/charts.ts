@@ -84,6 +84,27 @@ export interface HalfColumnOptions {
 }
 
 /**
+ * Sparkline options.
+ */
+export interface SparkOptions {
+  /**
+   * Color, or a color per value by its value and index. Defaults to
+   * `accent`.
+   */
+  color?: ValuePaint;
+
+  /**
+   * Color of the `·` marking a zero. Defaults to `track`.
+   */
+  emptyColor?: Paint;
+
+  /**
+   * Value of a full block. Defaults to the largest value.
+   */
+  max?: number;
+}
+
+/**
  * Heatmap options.
  */
 export interface HeatOptions {
@@ -231,6 +252,26 @@ export class Charts {
       }]);
     }
     return lines;
+  }
+
+  /**
+   * A one-line sparkline: a block from `▁` to `█` per value, scaled to
+   * `max`, with `·` for zeros so idle days read as empty. Nonzero values
+   * always show at least `▁`.
+   *
+   * @param {number[]} values - Series, oldest first.
+   * @param {SparkOptions} opts - Options.
+   * @returns {Segment[]} One line.
+   */
+  static spark(values: number[], opts: SparkOptions = {}): Segment[] {
+    const max = opts.max ?? Math.max(...values, 0);
+    return Charts._segments(values.map((v: number, i: number): Cell => {
+      if (v <= 0 || max <= 0) {
+        return { ch: '·', color: opts.emptyColor ?? 'track' };
+      }
+      const level = Math.min(8, Math.max(1, Math.round((v / max) * 8)));
+      return { ch: Charts._COLUMN_EIGHTHS[level] ?? '█', color: Charts._paint(opts.color, 'accent', v, i) };
+    }));
   }
 
   /**

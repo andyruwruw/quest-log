@@ -113,6 +113,9 @@ export default function SettingsPage(): React.JSX.Element {
               if (e.key === 'ArrowDown' || e.key === 'Enter') {
                 e.preventDefault();
                 document.querySelector<HTMLElement>('[data-setting]')?.focus();
+              } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                document.querySelector<HTMLElement>('[data-nav][aria-current="page"]')?.focus();
               } else if (e.key === 'Escape') {
                 setQuery('');
               }

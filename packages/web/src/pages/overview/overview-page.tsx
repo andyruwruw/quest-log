@@ -5,6 +5,7 @@ import React from 'react';
 import api from '../../api';
 import { useSettings } from '../../app/settings-context';
 import { Format } from '../../helpers/format';
+import { Items } from '../../helpers/items';
 import { useFetch } from '../../hooks/use-fetch';
 import TextLine from '../../kit/text-line';
 import TextTable from '../../kit/text-table';
@@ -57,17 +58,6 @@ const byNewest = (pinAsks: boolean): (a: Item, b: Item) => number => (a: Item, b
 };
 
 /**
- * Opens an item's link in a new tab, when it has one.
- *
- * @param {Item} item - Item to open.
- */
-const openItem = (item: Item): void => {
-  if (item.url) {
-    window.open(item.url, '_blank', 'noopener');
-  }
-};
-
-/**
  * What needs you: the agent stream across projects, asks pinned to the top.
  *
  * @returns {React.JSX.Element} The rendered page.
@@ -92,6 +82,6 @@ export default function OverviewPage(): React.JSX.Element {
       rowKey={(item: Item): string => item.id}
       rows={[...data].sort(byNewest(get('overview.pinAsks') !== false))}
       testId='overview-item'
-      onActivate={openItem} />
+      onActivate={Items.open} />
   );
 }

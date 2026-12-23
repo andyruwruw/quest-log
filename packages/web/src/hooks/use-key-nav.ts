@@ -9,7 +9,7 @@ import { KeyMap } from '../helpers/key-map';
 import type { KeyAction } from '../helpers/key-map';
 
 /**
- * Selector for sidebar page links.
+ * Selector for page tabs in the frame's top edge.
  */
 const NAV = '[data-nav]';
 
@@ -19,9 +19,14 @@ const NAV = '[data-nav]';
 const ROW = '[data-row]';
 
 /**
- * Selector for page tabs, which are also rows.
+ * Selector for tabs, which are also rows. Tabs sit in `data-tabs` groups.
  */
 const TAB = '[data-tab]';
+
+/**
+ * Selector for a group of tabs.
+ */
+const TABS = '[data-tabs]';
 
 /**
  * Elements matching a selector, in document order.
@@ -42,29 +47,53 @@ const focus = (el: HTMLElement | undefined): void => {
 };
 
 /**
- * The sidebar link for the current page.
+ * The page tab for the current page.
  *
  * @returns {HTMLElement | undefined} Active link.
  */
 const activeNav = (): HTMLElement | undefined => all(NAV).find((el: HTMLElement): boolean => el.getAttribute('aria-current') === 'page');
 
 /**
- * The tab for the current page tab, or the first row when the page has no
- * tabs.
+ * The tabs in the same group as a tab.
  *
- * @returns {HTMLElement | undefined} Entry row.
+ * @param {HTMLElement} tab - Tab.
+ * @returns {HTMLElement[]} Tabs in its group, in order.
  */
-const entryRow = (): HTMLElement | undefined => all(TAB).find((el: HTMLElement): boolean => el.getAttribute('aria-current') === 'page') ?? all(ROW)[0];
+const groupOf = (tab: HTMLElement): HTMLElement[] => [...(tab.closest(TABS)?.querySelectorAll<HTMLElement>(TAB) ?? [tab])];
+
+/**
+ * The cursor stops for up and down: every row, with each tab group
+ * standing as one stop at its current tab (or its first).
+ *
+ * @returns {HTMLElement[]} Stops, in document order.
+ */
+const stops = (): HTMLElement[] => all(ROW).filter((el: HTMLElement): boolean => {
+  if (!el.matches(TAB)) {
+    return true;
+  }
+  const group = groupOf(el);
+  return el === (group.find((t: HTMLElement): boolean => t.hasAttribute('aria-current')) ?? group[0]);
+});
+
+/**
+ * The stop standing for a row: the row itself, or its tab group's stop.
+ *
+ * @param {HTMLElement} row - Row or tab.
+ * @returns {HTMLElement | undefined} Stop.
+ */
+const stopOf = (row: HTMLElement): HTMLElement | undefined => (row.matches(TAB) ? stops().find((el: HTMLElement): boolean => groupOf(row).includes(el)) : row);
 
 /**
  * Keyboard cursor for the strip. The cursor is DOM focus, in one of two
- * lists: sidebar links or content rows. Page tabs lead the rows; left and
- * right move between them and switch tab. Up and down move within the list
- * (in the sidebar this also switches page), right or Enter steps from the
- * sidebar into the rows, left or Backspace steps back, and Enter on a row
- * activates it. Up from the first row reaches the page's `data-cursor-top`
- * element, such as a search box, when it has one. Pointers follow the same model: the first click or tap on a
- * link or row only moves the cursor to it, and a second one opens it.
+ * lists: the page tabs across the top or the page's rows. A group of tabs
+ * inside a page is one row: left and right move between its tabs and
+ * switch to them. On the page tabs, left and right switch page, and down
+ * or Enter steps into the rows. In the rows, up and down move, Enter
+ * activates, and Backspace, or up from the first row, returns to the page
+ * tabs. Up from the first row reaches the page's `data-cursor-top` element
+ * first, such as a search box, when it has one. Pointers follow the same
+ * model: the first click or tap on a tab or row only moves the cursor to
+ * it, and a second one opens it.
  */
 export function useKeyNav(): void {
   const navigate = useNavigate();
@@ -127,54 +156,46 @@ export function useKeyNav(): void {
       };
 
       /**
-       * Applies an action while the cursor is in the sidebar.
+       * Applies an action while the cursor is on the page tabs.
        */
       const inNav = (action: KeyAction): void => {
-        if (action === 'up' || action === 'down') {
-          const next = step(all(NAV), action === 'up' ? -1 : 1);
+        if (action === 'left' || action === 'right') {
+          const next = step(all(NAV), action === 'left' ? -1 : 1);
           const to = next?.getAttribute('href');
           if (next && to) {
             focus(next);
             navigate(to);
           }
-        } else if (action === 'right' || action === 'enter') {
-          focus(entryRow());
+        } else if (action === 'down' || action === 'enter') {
+          focus(stops()[0]);
         }
       };
 
       /**
-       * Applies an action while the cursor is on a page tab.
+       * Moves along a tab group, switching to the tab reached.
        */
-      const inTabs = (action: KeyAction, tab: HTMLElement, tabs: HTMLElement[], rows: HTMLElement[]): void => {
-        if ((action === 'left' && tabs[0] === tab) || action === 'back') {
-          focus(activeNav());
-        } else if (action === 'left' || action === 'right') {
-          const next = step(tabs, action === 'left' ? -1 : 1);
-          const to = next?.getAttribute('href');
-          if (next && to) {
-            focus(next);
-            navigate(to);
-          }
-        } else if (action === 'down') {
-          focus(rows[0] ?? document.querySelector<HTMLElement>('[data-cursor-top]') ?? tab);
-        } else if (action === 'enter') {
-          tab.click();
+      const inTabs = (action: 'left' | 'right', tab: HTMLElement): void => {
+        const next = step(groupOf(tab), action === 'left' ? -1 : 1);
+        const to = next?.getAttribute('href');
+        if (next && to) {
+          focus(next);
+          navigate(to);
         }
       };
 
       /**
-       * Applies an action while the cursor is on a content row.
+       * Applies an action while the cursor is on a row or tab.
        */
       const inRows = (action: KeyAction, row: HTMLElement): void => {
-        const tabs = all(TAB);
-        const rows = all(ROW).filter((el: HTMLElement): boolean => !tabs.includes(el));
-        if (tabs.includes(row)) {
-          inTabs(action, row, tabs, rows);
-        } else if (action === 'up' && rows[0] === row) {
-          focus(tabs.length > 0 ? entryRow() : document.querySelector<HTMLElement>('[data-cursor-top]') ?? row);
+        const list = stops();
+        const at = list.indexOf(stopOf(row) ?? row);
+        if (action === 'up' && at <= 0) {
+          focus(document.querySelector<HTMLElement>('[data-cursor-top]') ?? activeNav());
         } else if (action === 'up' || action === 'down') {
-          focus(step(rows, action === 'up' ? -1 : 1));
-        } else if (action === 'left' || action === 'back') {
+          focus(list[Math.min(list.length - 1, Math.max(0, at + (action === 'up' ? -1 : 1)))]);
+        } else if ((action === 'left' || action === 'right') && row.matches(TAB)) {
+          inTabs(action, row);
+        } else if (action === 'back') {
           focus(activeNav());
         } else if (action === 'enter') {
           row.click();

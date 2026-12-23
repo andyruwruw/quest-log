@@ -2,7 +2,6 @@
 import React from 'react';
 
 // Local Imports
-import { Format } from '../helpers/format';
 import { Glyphs } from '../helpers/glyphs';
 import { PaintStyle } from '../helpers/paint';
 
@@ -12,6 +11,7 @@ import type {
   Align,
   Segment,
 } from '../helpers/glyphs';
+import type { Paint } from '../helpers/paint';
 
 /**
  * One column of a TextTable.
@@ -44,9 +44,15 @@ export interface TextColumn<T> {
   text: (row: T) => string;
 
   /**
-   * Cell color for a row. Defaults to plain.
+   * Cell tone for a row. Defaults to plain.
    */
   tone?: (row: T) => Tone;
+
+  /**
+   * Cell color for a row, a theme tone or any CSS color. Used instead of
+   * `tone` when set.
+   */
+  color?: (row: T) => Paint;
 
   /**
    * Colored segments for a row, used instead of `text` and `tone` when
@@ -144,7 +150,7 @@ function TextTable<T>({
    */
   const line = (
     key: string,
-    cell: (col: TextColumn<T>) => { text: string; tone: Tone; segs?: Segment[] },
+    cell: (col: TextColumn<T>) => { text: string; tone: Paint; segs?: Segment[] },
     row?: T,
   ): React.JSX.Element => (
     <div
@@ -164,10 +170,13 @@ function TextTable<T>({
       {columns.map((col: TextColumn<T>, i: number): React.JSX.Element => {
         const { text, tone, segs } = cell(col);
         const fill = col.width === 'fill' && !boxed;
+        const paint = PaintStyle.props(tone);
         return (
           <React.Fragment key={col.key}>
             {i > 0 && <span className={edge}>{gap}</span>}
-            <span className={`${fill ? 'min-w-0 flex-1 overflow-hidden text-ellipsis' : 'shrink-0'} ${col.solid ? 'ql-solid' : ''} ${Format.tone(tone)}`}>
+            <span
+              className={`${fill ? 'min-w-0 flex-1 overflow-hidden text-ellipsis' : 'shrink-0'} ${col.solid && segs ? 'ql-solid' : ''} ${paint.className ?? ''}`}
+              style={paint.style}>
               {segs
                 ? segs.map((seg: Segment, j: number): React.JSX.Element => (
                   <span
@@ -203,7 +212,7 @@ function TextTable<T>({
       {boxed && header && border('middle')}
       {rows.map((row: T): React.JSX.Element => line(
         rowKey(row),
-        (col: TextColumn<T>): { text: string; tone: Tone; segs?: Segment[] } => ({ text: col.text(row), tone: col.tone?.(row) ?? 'plain', segs: col.segments?.(row) }),
+        (col: TextColumn<T>): { text: string; tone: Paint; segs?: Segment[] } => ({ text: col.text(row), tone: col.color?.(row) ?? col.tone?.(row) ?? 'plain', segs: col.segments?.(row) }),
         row,
       ))}
       {boxed && border('bottom')}

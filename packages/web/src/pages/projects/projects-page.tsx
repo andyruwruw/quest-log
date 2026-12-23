@@ -1,114 +1,101 @@
 // Packages
 import React from 'react';
+import {
+  Navigate,
+  useParams,
+} from 'react-router-dom';
 
 // Local Imports
 import api from '../../api';
-import { Format } from '../../helpers/format';
+import { Projects } from '../../helpers/projects';
 import { useFetch } from '../../hooks/use-fetch';
+import MenuLayout from '../../kit/menu-layout';
 import TextLine from '../../kit/text-line';
-import TextTable from '../../kit/text-table';
+import ProjectDetail from './project-detail';
+import ProjectList from './project-list';
+import { ProjectTabs } from './project-tabs';
 
 // Types
-import type {
-  Item,
-  ItemKind,
-} from '@quest-log/sdk';
-import type { Tone } from '../../helpers/format';
-import type { TextColumn } from '../../kit/text-table';
+import type { ProjectSummary } from '../../helpers/projects';
+import type { WorkspaceUsage } from '../../types/demo';
 
 /**
- * Items grouped under one quest.
- */
-interface QuestGroup {
-  /**
-   * Quest id.
-   */
-  id: string;
-
-  /**
-   * Item counts by kind.
-   */
-  counts: Partial<Record<ItemKind, number>>;
-
-  /**
-   * Newest item timestamp.
-   */
-  lastActivity: string;
-}
-
-/**
- * Item kinds in column order.
- */
-const KINDS: ItemKind[] = ['ask', 'done', 'note', 'link', 'panel', 'artifact'];
-
-/**
- * Quest columns: name, one count per kind, last activity.
- */
-const COLUMNS: TextColumn<QuestGroup>[] = [
-  {
-    key: 'id',
-    label: 'project',
-    text: (group: QuestGroup): string => group.id,
-  },
-  ...KINDS.map((kind: ItemKind): TextColumn<QuestGroup> => ({
-    key: kind,
-    label: kind,
-    align: 'right',
-    text: (group: QuestGroup): string => String(group.counts[kind] ?? '·'),
-    tone: (group: QuestGroup): Tone => (group.counts[kind] ? Format.kindTone(kind) : 'subtle'),
-  })),
-  {
-    key: 'last',
-    label: 'last',
-    text: (group: QuestGroup): string => Format.time(group.lastActivity),
-    tone: (): Tone => 'subtle',
-  },
-];
-
-/**
- * Groups items by quest, most recently active first.
- *
- * @param {Item[]} items - Items to group.
- * @returns {QuestGroup[]} Quest groups.
- */
-const groupByQuest = (items: Item[]): QuestGroup[] => {
-  const groups = new Map<string, QuestGroup>();
-  for (const item of items) {
-    const group = groups.get(item.questId) ?? { id: item.questId, counts: {}, lastActivity: item.createdAt };
-    group.counts[item.kind] = (group.counts[item.kind] ?? 0) + 1;
-    if (item.createdAt > group.lastActivity) {
-      group.lastActivity = item.createdAt;
-    }
-    groups.set(item.questId, group);
-  }
-  return [...groups.values()].sort((a: QuestGroup, b: QuestGroup): number => b.lastActivity.localeCompare(a.lastActivity));
-};
-
-/**
- * Projects with item counts by kind.
+ * Projects: a menu of projects on the left, the open project and its tabs
+ * on the right. The open project and tab are in the URL as
+ * `/projects/<id>/<tab>`; anything else goes to the most recently active
+ * project's first tab.
  *
  * @returns {React.JSX.Element} The rendered page.
  */
 export default function ProjectsPage(): React.JSX.Element {
-  const {
-    data,
-    loading,
-  } = useFetch(
+  const { '*': rest = '' } = useParams();
+  const [
+    id,
+    segment,
+  ] = rest.split('/');
+  const items = useFetch(
     api.demo.listItems,
     [],
   );
+  const quests = useFetch(
+    api.demo.getQuests,
+    [],
+  );
+  const sessions = useFetch(
+    api.demo.listSessions,
+    [],
+  );
+  const work = useFetch(
+    api.demo.getWork,
+    [],
+  );
+  const usage = useFetch(
+    api.demo.getUsage,
+    [],
+  );
 
-  if (loading || !data) {
+  if (!items.data || !quests.data || !sessions.data || !work.data) {
     return <TextLine>loading...</TextLine>;
   }
 
+  const all = Projects.summarize({
+    quests: quests.data.quests,
+    items: items.data,
+    links: quests.data.links,
+    sessions: sessions.data,
+    todos: work.data.board,
+  });
+  const active = all.filter((p: ProjectSummary): boolean => !p.quest.archivedAt);
+  const archived = all.filter((p: ProjectSummary): boolean => Boolean(p.quest.archivedAt));
+  const selected = all.find((p: ProjectSummary): boolean => p.quest.id === id) ?? active[0];
+  const tab = ProjectTabs.parse(segment);
+
+  if (!selected) {
+    return <TextLine>no projects yet</TextLine>;
+  }
+  if (selected.quest.id !== id || !tab) {
+    return (
+      <Navigate
+        replace
+        to={ProjectTabs.path(selected.quest.id, tab ?? 'sessions')} />
+    );
+  }
+
+  const days = usage.data?.workspaces?.find((ws: WorkspaceUsage): boolean => ws.name === selected.quest.name)?.days;
+
   return (
-    <TextTable
-      boxed
-      header
-      columns={COLUMNS}
-      rowKey={(group: QuestGroup): string => group.id}
-      rows={groupByQuest(data)}
-      testId='project-row' />
+    <MenuLayout
+      menu={(
+        <ProjectList
+          active={active}
+          archived={archived}
+          selectedId={selected.quest.id}
+          tab={tab} />
+      )}>
+      <ProjectDetail
+        days={days}
+        project={selected}
+        tab={tab} />
+    </MenuLayout>
   );
 }

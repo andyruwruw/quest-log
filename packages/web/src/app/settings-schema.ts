@@ -103,7 +103,7 @@ export class SettingsSchema {
               .map((page: PageEntry): SettingDef => ({
                 key: `tabs.${page.id}`,
                 label: page.title,
-                description: `Show the ${page.title} tab in the sidebar.`,
+                description: `Show the ${page.title} tab in the tab bar.`,
                 type: 'boolean',
                 default: true,
               })),
@@ -121,7 +121,7 @@ export class SettingsSchema {
                 label: 'Font size',
                 description: 'Text size in pixels. The character grid scales with it.',
                 type: 'number',
-                default: 13,
+                default: 16,
                 min: 9,
                 max: 32,
               },

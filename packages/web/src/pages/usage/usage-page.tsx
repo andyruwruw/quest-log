@@ -4,54 +4,58 @@ import {
   Navigate,
   Route,
   Routes,
+  useParams,
 } from 'react-router-dom';
 
 // Local Imports
 import api from '../../api';
 import { useFetch } from '../../hooks/use-fetch';
+import MenuLayout from '../../kit/menu-layout';
+import TextBlock from '../../kit/text-block';
 import TextLine from '../../kit/text-line';
-import TextTabs from '../../kit/text-tabs';
+import TextMenu from '../../kit/text-menu';
 import UsageInfo from './usage-info';
 import UsageOverview from './usage-overview';
 import UsageSettings from './usage-settings';
 import UsageWorkspaces from './usage-workspaces';
 
 // Types
-import type { TextTab } from '../../kit/text-tabs';
+import type { TextMenuItem } from '../../kit/text-menu';
 
 /**
- * Usage tabs, left to right.
+ * Usage sections, top to bottom.
  */
-const TABS: TextTab[] = [
+const SECTIONS: TextMenuItem[] = [
   {
     id: 'overview',
-    title: 'Overview',
+    title: 'overview',
     path: '/usage/overview',
   },
   {
     id: 'workspaces',
-    title: 'Workspaces',
+    title: 'workspaces',
     path: '/usage/workspaces',
   },
   {
     id: 'info',
-    title: 'Info',
+    title: 'info',
     path: '/usage/info',
   },
   {
     id: 'settings',
-    title: 'Settings',
+    title: 'settings',
     path: '/usage/settings',
   },
 ];
 
 /**
- * Usage: tabs for the overview, spend by workspace, detail charts, and
- * usage settings.
+ * Usage: a menu on the left for the overview, spend by workspace, detail
+ * charts, and usage settings, with the open section beside it.
  *
  * @returns {React.JSX.Element} The rendered page.
  */
 export default function UsagePage(): React.JSX.Element {
+  const { '*': rest = '' } = useParams();
   const {
     data,
     loading,
@@ -61,8 +65,15 @@ export default function UsagePage(): React.JSX.Element {
   );
 
   return (
-    <div>
-      <TextTabs tabs={TABS} />
+    <MenuLayout
+      menu={(
+        <TextBlock label='usage'>
+          <TextMenu
+            currentId={rest.split('/')[0]}
+            items={SECTIONS}
+            testId='usage-menu' />
+        </TextBlock>
+      )}>
       {loading || !data
         ? <TextLine>loading...</TextLine>
         : (
@@ -88,6 +99,6 @@ export default function UsagePage(): React.JSX.Element {
               path='*' />
           </Routes>
         )}
-    </div>
+    </MenuLayout>
   );
 }

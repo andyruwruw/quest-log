@@ -1,10 +1,19 @@
 {
   "board": [
-    { "id": "w-101", "title": "Split M2 into 2a and 2b", "status": "done", "owner": "planner", "lastActive": "2026-12-18T09:40:00Z" },
-    { "id": "w-102", "title": "Scaffold workspace", "status": "running", "owner": "builder", "lastActive": "2026-12-18T10:05:00Z" },
-    { "id": "w-103", "title": "Glass shell at target viewport", "status": "running", "owner": "builder", "lastActive": "2026-12-18T10:04:00Z" },
-    { "id": "w-104", "title": "Measure strip GPU budget", "status": "pending", "owner": "andrew", "lastActive": "2026-12-18T08:00:00Z", "waitingOn": "hardware" },
-    { "id": "w-105", "title": "Confirm display scale", "status": "pending", "owner": "andrew", "lastActive": "2026-12-18T08:00:00Z", "waitingOn": "decision" }
+    { "id": "w-101", "questId": "quest-log", "title": "Split M2 into 2a and 2b", "status": "done", "owner": "planner", "lastActive": "2026-12-18T09:40:00Z" },
+    { "id": "w-102", "questId": "quest-log", "title": "Scaffold workspace", "status": "running", "owner": "builder", "lastActive": "2026-12-18T10:05:00Z" },
+    { "id": "w-103", "questId": "quest-log", "title": "Glass shell at target viewport", "status": "running", "owner": "builder", "lastActive": "2026-12-18T10:04:00Z" },
+    { "id": "w-104", "questId": "quest-log", "title": "Measure strip GPU budget", "status": "pending", "owner": "andrew", "lastActive": "2026-12-18T08:00:00Z", "waitingOn": "hardware" },
+    { "id": "w-105", "questId": "quest-log", "title": "Confirm display scale", "status": "pending", "owner": "andrew", "lastActive": "2026-12-18T08:00:00Z", "waitingOn": "decision" },
+    { "id": "w-106", "questId": "billing-api", "title": "Pick a webhook retry count", "status": "pending", "owner": "andrew", "lastActive": "2026-12-18T09:58:00Z", "waitingOn": "answer" },
+    { "id": "w-107", "questId": "billing-api", "title": "Fix failing backoff tests", "status": "error", "owner": "builder", "lastActive": "2026-12-18T08:40:00Z" },
+    { "id": "w-108", "questId": "billing-api", "title": "Idempotency keys", "status": "done", "owner": "reviewer", "lastActive": "2026-12-17T13:10:00Z" },
+    { "id": "w-109", "questId": "infra", "title": "Rotate staging certs", "status": "pending", "owner": "ops", "lastActive": "2026-12-18T10:01:00Z", "waitingOn": "answer" },
+    { "id": "w-110", "questId": "infra", "title": "Quiet runner disk alerts", "status": "running", "owner": "ops", "lastActive": "2026-12-18T09:12:00Z" },
+    { "id": "w-111", "questId": "docs-refresh", "title": "Fix 3 stale docs", "status": "running", "owner": "writer", "lastActive": "2026-12-18T09:35:00Z" },
+    { "id": "w-112", "questId": "docs-refresh", "title": "Rewrite the setup guide", "status": "done", "owner": "writer", "lastActive": "2026-12-17T15:30:00Z" },
+    { "id": "w-113", "questId": "mobile-app", "title": "Review the offline cache PR", "status": "pending", "owner": "andrew", "lastActive": "2026-12-18T07:55:00Z", "waitingOn": "review" },
+    { "id": "w-114", "questId": "data-pipeline", "title": "Resume backfill", "status": "pending", "owner": "builder", "lastActive": "2026-12-17T22:10:00Z", "waitingOn": "disk" }
   ],
   "agents": [
     { "id": "a1f3", "name": "builder", "quest": "quest-log", "status": "running", "task": "Writing the web shell" },

@@ -16,7 +16,7 @@ import type {
 } from '../../types/demo';
 
 /**
- * Board columns: status, title, owner, waiting on, last active.
+ * Board columns: status, title, project, owner, waiting on, last active.
  */
 const BOARD_COLUMNS: TextColumn<WorkItem>[] = [
   {
@@ -29,6 +29,12 @@ const BOARD_COLUMNS: TextColumn<WorkItem>[] = [
     key: 'title',
     label: 'item',
     text: (row: WorkItem): string => row.title,
+  },
+  {
+    key: 'project',
+    label: 'project',
+    text: (row: WorkItem): string => row.questId,
+    tone: (): Tone => 'muted',
   },
   {
     key: 'owner',

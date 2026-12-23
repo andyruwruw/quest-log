@@ -1,10 +1,11 @@
 /*
- * quest-log terminal grid. Matches Ghostty's defaults (the terminal cmux
- * embeds): JetBrains Mono at 13px; cells a whole number of pixels, as wide
- * as the glyph advance rounded up (0.6em to 8px) and as tall as ascent plus
- * descent (1.32em to 17px); and 2px window padding. Every row is exactly one cell tall so box-drawing
- * and block characters join the way they do in a terminal. tailwind.config.cjs
- * maps h-cell, w-nav, gap-cells-* and p-window onto these variables.
+ * quest-log terminal grid, sized the way Ghostty (the terminal cmux embeds)
+ * sizes cells: JetBrains Mono at 16px by default; cells a whole number of
+ * pixels, as wide as the glyph advance rounded up (0.6em to 10px) and as
+ * tall as ascent plus descent (1.32em to 21px); and 2px window padding.
+ * Every row is exactly one cell tall so box-drawing and block characters
+ * join the way they do in a terminal. tailwind.config.cjs maps h-cell,
+ * w-cell, gap-cells-* and p-window onto these variables.
  * `.ql-solid` closes the sub-pixel gaps between solid block glyphs (bars)
  * that Ghostty avoids by drawing them as cell-sized sprites. The keyboard
  * cursor is DOM focus, shown as a highlighted line.
@@ -26,11 +27,10 @@
 }
 
 :root {
-  --ql-font-size: 13px;
-  --ql-cell-width: 8px;
-  --ql-cell-height: 17px;
+  --ql-font-size: 16px;
+  --ql-cell-width: 10px;
+  --ql-cell-height: 21px;
   --ql-window-padding: 2px;
-  --ql-nav-width: calc(var(--ql-cell-width) * 10);
 }
 
 html {

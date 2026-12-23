@@ -158,7 +158,7 @@ export function SettingsProvider({
 
   useLayoutEffect(
     (): void => {
-      const size = typeof fontSize === 'number' ? fontSize : 13;
+      const size = typeof fontSize === 'number' ? fontSize : 16;
       const root = document.documentElement.style;
       root.setProperty('--ql-font-size', `${size}px`);
       root.setProperty('--ql-cell-width', `${Math.ceil(size * 0.6)}px`);

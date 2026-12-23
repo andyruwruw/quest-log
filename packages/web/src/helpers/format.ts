@@ -125,6 +125,40 @@ export class Format {
   }
 
   /**
+   * Time since a moment in its largest whole unit: `now`, `12m`, `3h`,
+   * `2d`, or `5w`.
+   *
+   * @param {string} iso - ISO timestamp.
+   * @param {Date} [now] - Current time.
+   * @returns {string} Formatted age.
+   */
+  static ago(iso: string, now: Date = new Date()): string {
+    const minutes = Math.floor((now.getTime() - new Date(iso).getTime()) / 60_000);
+    if (minutes < 1) {
+      return 'now';
+    }
+    if (minutes < 60) {
+      return `${minutes}m`;
+    }
+    if (minutes < 60 * 24) {
+      return `${Math.floor(minutes / 60)}h`;
+    }
+    const days = Math.floor(minutes / (60 * 24));
+    return days < 14 ? `${days}d` : `${Math.floor(days / 7)}w`;
+  }
+
+  /**
+   * A count with its noun, plural unless one, such as `1 ask` or `3 asks`.
+   *
+   * @param {number} n - Count.
+   * @param {string} noun - Singular noun.
+   * @returns {string} Formatted count.
+   */
+  static count(n: number, noun: string): string {
+    return `${n} ${n === 1 ? noun : `${noun}s`}`;
+  }
+
+  /**
    * Local date as `DD-MM-YY`, such as `19-12-26`.
    *
    * @param {Date} date - Date.

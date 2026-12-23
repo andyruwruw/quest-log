@@ -199,3 +199,12 @@ describe('UsageStats.dateOf', () => {
     expect([date.getMonth(), date.getDate()]).toEqual([11, 18]);
   });
 });
+
+describe('Charts.spark', () => {
+  it('scales blocks to the max and dots zeros', () => {
+    expect(Charts.spark([0, 4, 8, 1], { color: '#a78bfa' })).toEqual([
+      { text: '·', color: 'track' },
+      { text: '▄█▁', color: '#a78bfa' },
+    ]);
+  });
+});
