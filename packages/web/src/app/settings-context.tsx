@@ -3,7 +3,6 @@ import React, {
   createContext,
   useCallback,
   useContext,
-  useLayoutEffect,
   useMemo,
   useState,
 } from 'react';
@@ -91,8 +90,7 @@ const validOnly = (defs: Map<string, SettingDef>, stored: Record<string, unknown
 };
 
 /**
- * Holds the user's settings, saves changes, and applies the font size to
- * the character grid.
+ * Holds the user's settings and saves changes.
  *
  * @param {SettingsProviderProps} props - Component props.
  * @returns {React.JSX.Element} The provider.
@@ -152,19 +150,6 @@ export function SettingsProvider({
       });
     },
     [],
-  );
-
-  const fontSize = get('appearance.fontSize');
-
-  useLayoutEffect(
-    (): void => {
-      const size = typeof fontSize === 'number' ? fontSize : 13;
-      const root = document.documentElement.style;
-      root.setProperty('--ql-font-size', `${size}px`);
-      root.setProperty('--ql-cell-width', `${Math.ceil(size * 0.6)}px`);
-      root.setProperty('--ql-cell-height', `${Math.round(size * 1.32)}px`);
-    },
-    [fontSize],
   );
 
   const value = useMemo(

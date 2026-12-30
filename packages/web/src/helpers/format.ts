@@ -8,18 +8,14 @@ import type { WorkStatus } from '../types/demo';
 /**
  * Semantic text colors.
  */
-export type Tone = 'plain' | 'muted' | 'subtle' | 'line' | 'track' | 'accent' | 'ok' | 'warn' | 'error';
+export type Tone = 'muted' | 'accent' | 'ok' | 'warn' | 'error';
 
 /**
  * Display formatting shared by pages.
  */
 export class Format {
   private static readonly _TONE_CLASSES: Record<Tone, string> = {
-    plain: 'text-foreground',
     muted: 'text-foreground-muted',
-    subtle: 'text-foreground-subtle',
-    line: 'text-border',
-    track: 'text-border',
     accent: 'text-status-running-foreground',
     ok: 'text-status-success-foreground',
     warn: 'text-status-warning-foreground',
@@ -59,16 +55,6 @@ export class Format {
    */
   static tone(tone: Tone): string {
     return Format._TONE_CLASSES[tone];
-  }
-
-  /**
-   * Whether a string names a theme tone.
-   *
-   * @param {string} value - Candidate.
-   * @returns {boolean} True for a tone.
-   */
-  static isTone(value: string): value is Tone {
-    return Object.hasOwn(Format._TONE_CLASSES, value);
   }
 
   /**
@@ -125,14 +111,16 @@ export class Format {
   }
 
   /**
-   * Local date as `DD-MM-YY`, such as `19-12-26`.
+   * Local date, such as `Dec 29, 2026`.
    *
    * @param {Date} date - Date.
    * @returns {string} Formatted date.
    */
   static shortDate(date: Date): string {
-    const pad = (n: number): string => String(n).padStart(2, '0');
-    return `${pad(date.getDate())}-${pad(date.getMonth() + 1)}-${pad(date.getFullYear() % 100)}`;
+    return date.toLocaleDateString(
+      'en-US',
+      { month: 'short', day: 'numeric', year: 'numeric' },
+    );
   }
 
   /**

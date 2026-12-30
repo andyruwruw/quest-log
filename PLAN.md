@@ -39,7 +39,7 @@ Goal: a runnable workspace that shows the shell, nav, and glass theme at the tar
 ### 1.1 Workspace
 
 1. `npm init -y` at the root, set `"private": true` and `"workspaces": ["packages/*", "plugins/*"]`.
-2. Create `packages/core`, `packages/sdk`, `packages/web`, `packages/cli`, and `plugins/demo`, each with its own `package.json` named `@quest-log/<name>` (plugins as `@quest-log/plugin-<name>`), `"type": "module"`, and an `exports` map.
+2. Create `packages/core`, `packages/sdk`, `packages/web`, `packages/cli`, `packages/mcp` (see Milestone 2a-MCP), and `plugins/demo`, each with its own `package.json` named `@quest-log/<name>` (plugins as `@quest-log/plugin-<name>`), `"type": "module"`, and an `exports` map.
 3. TypeScript configs: `tsconfig.base.json` (strict, `erasableSyntaxOnly`, shared options only), `tsconfig.node.json` (extends base, `module`/`moduleResolution: nodenext`) for core, sdk, cli, and plugins, `tsconfig.web.json` (extends base, `moduleResolution: bundler`) for web, and a root solution `tsconfig.json` that references every package so `tsc -b` builds them in order.
 4. Root dev dependencies: `typescript`, `vitest`, `@playwright/test`, `eslint`, `tsx`, `concurrently`.
 5. Root scripts: `build` (`tsc -b` then the web build), `dev`, `test`, `test:e2e`, `lint`, `typecheck`, `check:deps`. In M1 `dev` runs only Vite; from M2a it runs server and Vite through `concurrently`, since `a & b` is not parallel on Windows.
@@ -57,7 +57,7 @@ Keep the SDK at `0.x` until M5. Add each contract's types in the milestone that 
 ### 1.3 Web shell
 
 1. Scaffold `packages/web` with Vite, React, TypeScript, and Tailwind using `/frontend-bootstrap`, at the pinned versions from Phase 0. The repo already selects the `glass` style in `.claude/arw-frontend.json`.
-2. Theme tokens: the `tty` theme, rendered as a terminal: JetBrains Mono 13px on a Ghostty-style 8x17px cell grid, no icons, boxes or badges; tables, bars and sparklines drawn with box-drawing and block characters; color only on semantic words.
+2. Theme: `fader`, a dark hardware-mixer look: molded charcoal panels and controls, Rethink Sans headings over Inter Tight text, icons beside words, and muted status colors that always come with a word or an icon. Fonts are bundled, since the server's CSP allows no outside hosts.
 3. Layout tokens in one file (CSS variables in `src/styles/layout.css`, mapped to utilities such as `w-nav` and `min-h-tap` in `tailwind.config.cjs`; the Playwright viewport lives in `src/config/index.ts`): nav width, content gutter, minimum body text (20px), minimum tap target (56px), grid columns. The content area is flexible (`flex-1`), never a fixed 2400px. Dark only. Smaller windows degrade to a scrollable normal browser layout.
 4. A page registry class (`PageRegistry`) that the nav and router read from, so M5 can add config-driven pages without touching the nav. Placeholder pages `feed-page.tsx`, `quests-page.tsx`, `usage-page.tsx`, `work-page.tsx`, `shelf-page.tsx`, `status-page.tsx`, `panel-wall-page.tsx`.
 5. Top bar: clock and a health badge (server up, plugin errors, stale data). In M1 it reads from a static stub.
@@ -74,7 +74,7 @@ Keep the SDK at `0.x` until M5. Add each contract's types in the milestone that 
 1. Playwright config whose primary project uses the Phase 0 viewport and `deviceScaleFactor`. Screenshot tests disable animations, mask the clock, and freeze time (`page.clock`). Baselines are kept per OS.
 2. Screenshot test for each placeholder page and the nav. A test that a theme token class (for example the emerald accent) resolves to the expected computed color, which catches a broken Tailwind setup.
 3. Vitest smoke test in `sdk` that the manifest schema accepts the demo `plugin.json`.
-4. `check:deps`: fails if `core`, `sdk`, `web`, or `cli` import a plugin package or anything from `pluginPaths`, or if a plugin imports anything from the repo other than `@quest-log/sdk`.
+4. `check:deps`: fails if `core`, `sdk`, `web`, `cli`, or `mcp` import a plugin package or anything from `pluginPaths`, or if a plugin imports anything from the repo other than `@quest-log/sdk`.
 5. GitHub Actions on a `macos-latest` and `windows-latest` matrix: lint, typecheck, Vitest, Playwright, `check:deps`.
 6. Early GPU check: run the shell on the strip idle for 10 minutes and note GPU use, so the blur layer count is capped before more pages are built on it.
 
@@ -102,7 +102,7 @@ Goal: agents push items through the CLI, the server stores them, and the Feed pa
 
 ### 2a.3 Server and auth
 
-1. HTTP server in `packages/core` bound to `127.0.0.1` only, port from config.
+1. HTTP server in `packages/core` bound to `127.0.0.1` by default, port from config. `host` in `config.json` opens it to the local network, so the server can run on another device.
 2. Token: on first start, generate a random token at `~/.config/quest-log/token`. Through `Platform`: mode 600 on macOS; on Windows restrict the file ACL to the current user with `icacls`.
 3. `AuthGuard` class with a route-by-credential table, written down in `docs/security.md`:
 
@@ -118,7 +118,7 @@ Goal: agents push items through the CLI, the server stores them, and the Feed pa
 
    The viewer cookie is set on any same-origin page load (`HttpOnly; SameSite=Strict`). It protects reads from foreign web pages, not from local processes, which can read the SQLite file directly anyway. The approver cookie is the one that matters.
 
-4. Rules applied to every request: `Host` must be `127.0.0.1:<port>` or `localhost:<port>` (blocks DNS rebinding). On cookie routes, `Origin` must match exactly, a missing or `null` Origin is rejected, and a custom header (`X-Quest-Log: 1`) with a JSON content type is required. The token is accepted only in the `Authorization` header, never in a query string, and is compared with `timingSafeEqual`. The server never sends CORS headers.
+4. Rules applied to every request: `Host` must be a name or address of this device, or listed in `allowedHosts` (blocks DNS rebinding). On cookie routes, `Origin` must match exactly, a missing or `null` Origin is rejected, and a custom header (`X-Quest-Log: 1`) with a JSON content type is required. The token is accepted only in the `Authorization` header, never in a query string, and is compared with `timingSafeEqual`. The server never sends CORS headers.
 5. `answeredBy` is set by the server from the credential used, never read from the request body.
 6. REST routes: `POST /api/items`, `GET /api/items` (filter by quest, kind, text), `PATCH /api/items/:id` (move, pin, unpin), `GET /api/quests`, `POST /api/quests`, `PATCH /api/quests/:id`, `GET /api/health`.
 7. `EventBus` class plus `GET /api/events` Server-Sent Events stream with heartbeat and `Last-Event-ID` resume.
@@ -163,6 +163,21 @@ Goal: agents push items through the CLI, the server stores them, and the Feed pa
 - `quest done "hello"` from a repo directory shows up on the Feed within a second.
 - Requests without the token, with a foreign or `null` Origin, or with a foreign Host are rejected, each covered by a test.
 - `npm run dev` works through the Vite proxy.
+
+## Milestone 2a-MCP: agents add things through MCP
+
+Built ahead of the rest of 2a, with the parts of 2a it needs. Setup is in `docs/mcp.md`, the rules in `docs/security.md`.
+
+Built:
+
+- `packages/mcp`: tools to add and list todos, feed items and asks. Local agents use stdio. Claude Duet uses HTTP with OAuth behind a tunnel, as a separate process on port `47825`.
+- From 2a.1: `Paths`, `ConfigFile`, `Store` (tables `items` and `todos` only), `Platform` (file permissions only).
+- From 2a.3: the server, token, Host rule, `EventBus` and `GET /api/events`, static serving, and the routes for items, quests and todos.
+- Todos, a new type in the SDK and data model: title, status, owner, waiting on, category, labels, and a deadline (a local date with no time).
+
+Still to do in 2a: `quests.json` and the rest of the store, the scheduler, cookies and pairing, `PATCH /api/items/:id`, quest editing, `Last-Event-ID` resume, `devOrigins`, `MemberResolver` routing, the CLI, and the Feed page's filters and search.
+
+Until pairing exists there is no viewer cookie: a browser on the server's own device can read, and `lanViewers` extends that to the network.
 
 ## Milestone 2b: Plugins and quests
 
@@ -410,6 +425,8 @@ This plan deliberately changes or extends the spec. Update `SPEC.md` with these 
 - **Display:** layout sizes come from the viewport measured in Phase 0 (possibly about 1707x480), not a fixed 2560x720 canvas with a 2400px content area.
 - **Strip writes:** answering is still the strip's only write action. Item moves, unpin, artifact delete, and membership edits happen through the CLI or the settings tab.
 - **Auth:** `GET /api/health` needs no credential. Browsers use a viewer cookie for reads and an approver cookie, issued by `quest pair`, for answers and settings. A route-by-credential table replaces "requests without the token are rejected". `answeredBy` is derived from the credential. `devOrigins` is honored only with `--dev`.
+- **Network:** the server can listen on the local network (`host`, `allowedHosts`, `lanViewers`) and defaults to `127.0.0.1`. `packages/mcp` is the only part meant to be reachable from the internet, through a tunnel, with its own OAuth.
+- **Todos:** a new type next to items, added by agents through MCP and shown by the web app.
 - **Asks:** when run by an agent, `quest ask` only long-polls, defaults to a 9 minute timeout, exits 5 on timeout, and resumes with `--wait <id>`. `quest answer` passes on a chat reply. Asks gain `free`, `screenOnly`, and a per-ask nonce. Work gates and tap-to-approve use `screenOnly` asks. Tap-to-approve is off by default.
 - **Approval cards:** native permission cards are `note` items with a `state` field and a short expiry, not a new kind.
 - **New commands:** `quest answer`, `quest pair [--revoke]`, `quest plugins trust`, `quest secrets set`, `quest hook <event>`, `quest agents install|uninstall`, `quest links refresh`, `quest quests ...`, `quest move`, `quest panel unpin`, `quest artifact rm`, `quest kiosk`, `quest service install|uninstall`. `quest artifact` also accepts a URL.

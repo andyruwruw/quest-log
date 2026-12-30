@@ -11,6 +11,13 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "@fontsource-variable/inter-tight": "^6.0.1",
+    "@fontsource-variable/rethink-sans": "^6.0.0",
+    "@radix-ui/react-progress": "^1.2.7",
+    "@radix-ui/react-switch": "^1.4.8",
+    "@radix-ui/react-toggle-group": "^1.2.8",
+    "lucide-react": "^0.544.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.8"

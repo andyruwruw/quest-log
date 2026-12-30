@@ -7,6 +7,7 @@ export type {
   ItemKind,
   ItemSource,
   NewItem,
+  QuestSummary,
 } from './items.js';
 export type {
   ManifestValidation,
@@ -27,3 +28,9 @@ export type {
   StatusSource,
   StatusState,
 } from './status.js';
+export type {
+  NewTodo,
+  Todo,
+  TodoPatch,
+  TodoStatus,
+} from './todos.js';

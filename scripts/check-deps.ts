@@ -9,7 +9,7 @@ export interface Violation {
 }
 
 export class DependencyCheck {
-  static readonly CORE_PACKAGES = ['core', 'sdk', 'web', 'cli'];
+  static readonly CORE_PACKAGES = ['core', 'sdk', 'web', 'cli', 'mcp'];
 
   static readonly CORE_ALLOWED_ALIASES = [
     // Removed in M2a, when the web shell reads fixtures through the server.

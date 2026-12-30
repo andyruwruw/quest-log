@@ -13,9 +13,8 @@ import {
 } from '../../app/settings-context';
 import { useKeyNav } from '../../hooks/use-key-nav';
 import NavRail from './nav-rail';
-import Rule from '../../kit/rule';
-import VRule from '../../kit/v-rule';
-import StatusLine from './status-line';
+import PageLayout from '../ui/layout/page-layout';
+import StatusPanel from './status-panel';
 
 // Types
 import type {
@@ -34,9 +33,9 @@ interface AppShellProps {
 }
 
 /**
- * Shell body: a box-drawn frame around the sidebar of shown pages and the
- * routed page, its bottom edge carrying the status line. Hidden pages are not routed; their paths fall back to the first
- * shown page.
+ * Shell body: the sidebar of shown pages with the clock and health below it,
+ * beside the routed page. Hidden pages are not routed; their paths fall back
+ * to the first shown page.
  *
  * @returns {React.JSX.Element} The rendered body.
  */
@@ -50,40 +49,31 @@ function ShellBody(): React.JSX.Element {
   useKeyNav();
 
   return (
-    <div className='flex h-screen w-screen flex-col overflow-hidden bg-background p-window'>
-      <div className='flex h-cell shrink-0 select-none whitespace-pre text-border'>
-        <span className='w-cell shrink-0'>┌</span>
-        <Rule nav />
-        <Rule start='┬' />
-        <span className='w-cell shrink-0'>┐</span>
-      </div>
-      <div className='flex min-h-0 flex-1'>
-        <VRule />
+    <PageLayout className='flex h-screen !max-w-none !p-0'>
+      <div className='flex w-nav shrink-0 flex-col justify-between gap-xl overflow-y-auto border-r border-divider bg-background-alt p-sm'>
         <NavRail pages={shown} />
-        <VRule />
-        <main className='min-h-0 min-w-0 flex-1 overflow-auto px-cell'>
-          <Routes>
-            {shown.map((page: PageEntry): React.JSX.Element => (
-              <Route
-                key={page.id}
-                element={<page.component />}
-                path={`${page.path}/*`} />
-            ))}
-            {first && (
-              <Route
-                element={(
-                  <Navigate
-                    replace
-                    to={first.path} />
-                )}
-                path='*' />
-            )}
-          </Routes>
-        </main>
-        <VRule />
+        <StatusPanel />
       </div>
-      <StatusLine />
-    </div>
+      <main className='min-w-0 flex-1 overflow-auto p-lg'>
+        <Routes>
+          {shown.map((page: PageEntry): React.JSX.Element => (
+            <Route
+              key={page.id}
+              element={<page.component />}
+              path={`${page.path}/*`} />
+          ))}
+          {first && (
+            <Route
+              element={(
+                <Navigate
+                  replace
+                  to={first.path} />
+              )}
+              path='*' />
+          )}
+        </Routes>
+      </main>
+    </PageLayout>
   );
 }
 

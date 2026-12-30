@@ -3,12 +3,10 @@ import React from 'react';
 
 // Local Imports
 import { useSettings } from '../../app/settings-context';
-import TextBlock from '../../kit/text-block';
-import SettingRow from '../settings/setting-row';
+import SettingGroup from '../settings/setting-group';
 
 // Types
 import type {
-  SettingDef,
   SettingSection,
   SettingSubsection,
 } from '../../app/settings-schema';
@@ -19,31 +17,16 @@ import type {
  * @returns {React.JSX.Element} The rendered tab.
  */
 function UsageSettings(): React.JSX.Element {
-  const {
-    sections,
-    overrides,
-    get,
-    set,
-    reset,
-  } = useSettings();
+  const { sections } = useSettings();
   const section = sections.find((s: SettingSection): boolean => s.title === 'Usage');
 
   return (
-    <div className='max-w-[calc(var(--ql-cell-width)*120)]'>
+    <div className='grid grid-cols-1 items-start gap-md lg:grid-cols-2 2xl:grid-cols-3'>
       {section?.subsections.map((sub: SettingSubsection): React.JSX.Element => (
-        <TextBlock
+        <SettingGroup
           key={sub.title}
-          label={sub.title.toLowerCase()}>
-          {sub.settings.map((def: SettingDef): React.JSX.Element => (
-            <SettingRow
-              key={def.key}
-              def={def}
-              modified={def.key in overrides}
-              value={get(def.key) ?? def.default}
-              onChange={(value): void => set(def.key, value)}
-              onReset={(): void => reset(def.key)} />
-          ))}
-        </TextBlock>
+          settings={sub.settings}
+          title={sub.title} />
       ))}
     </div>
   );

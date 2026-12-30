@@ -4,77 +4,70 @@ import React from 'react';
 // Local Imports
 import api from '../../api';
 import { Format } from '../../helpers/format';
-import { useFetch } from '../../hooks/use-fetch';
-import TextLine from '../../kit/text-line';
-import TextTable from '../../kit/text-table';
+import { useBoard } from '../../hooks/use-board';
+import EmptyNote from '../../components/layout/empty-note';
+import LoadState from '../../components/layout/load-state';
+import ToneBadge from '../../components/status/tone-badge';
+import TodoCard from './todo-card';
 
 // Types
-import type { Tone } from '../../helpers/format';
-import type { TextColumn } from '../../kit/text-table';
 import type {
-  WorkItem,
-} from '../../types/demo';
+  Todo,
+  TodoStatus,
+} from '@quest-log/sdk';
 
 /**
- * Board columns: status, title, owner, waiting on, last active.
+ * Columns, left to right. Errors get one only when there are any.
  */
-const BOARD_COLUMNS: TextColumn<WorkItem>[] = [
-  {
-    key: 'status',
-    label: 'status',
-    text: (row: WorkItem): string => row.status,
-    tone: (row: WorkItem): Tone => Format.workTone(row.status),
-  },
-  {
-    key: 'title',
-    label: 'item',
-    text: (row: WorkItem): string => row.title,
-  },
-  {
-    key: 'owner',
-    label: 'owner',
-    text: (row: WorkItem): string => row.owner,
-    tone: (): Tone => 'muted',
-  },
-  {
-    key: 'waitingOn',
-    label: 'waiting on',
-    text: (row: WorkItem): string => row.waitingOn ?? '',
-    tone: (): Tone => 'warn',
-  },
-  {
-    key: 'lastActive',
-    label: 'active',
-    text: (row: WorkItem): string => Format.time(row.lastActive),
-    tone: (): Tone => 'subtle',
-  },
-];
+const STATUSES: TodoStatus[] = ['error', 'pending', 'running', 'done'];
 
 /**
- * The todo board from the demo work fixture.
+ * The todo board, one column per status.
  *
  * @returns {React.JSX.Element} The rendered page.
  */
 export default function TodosPage(): React.JSX.Element {
   const {
     data,
-    loading,
-  } = useFetch(
-    api.demo.getWork,
-    [],
+    error,
+  } = useBoard(
+    api.board.listTodos,
+    'todos',
   );
 
-  if (loading || !data) {
-    return <TextLine>loading...</TextLine>;
+  if (!data) {
+    return <LoadState error={error} />;
+  }
+  if (data.length === 0) {
+    return <EmptyNote>No todos yet</EmptyNote>;
   }
 
+  const shown = STATUSES.filter((status: TodoStatus): boolean => status !== 'error' || data.some((todo: Todo): boolean => todo.status === 'error'));
+
   return (
-    <TextTable
-      boxed
-      header
-      columns={BOARD_COLUMNS}
-      rowKey={(row: WorkItem): string => row.id}
-      rows={data.board}
-      testId='todo-row' />
+    <div className='grid gap-xl lg:auto-cols-fr lg:grid-flow-col'>
+      {shown.map((status: TodoStatus): React.JSX.Element => {
+        const todos = data.filter((todo: Todo): boolean => todo.status === status);
+        return (
+          <section
+            key={status}
+            className='flex min-w-0 flex-col gap-md'>
+            <div className='flex items-center justify-between px-xxsm'>
+              <ToneBadge
+                label={status}
+                tone={Format.workTone(status)} />
+              <span className='text-lg tabular-nums text-foreground-subtle'>
+                {todos.length}
+              </span>
+            </div>
+            {todos.map((todo: Todo): React.JSX.Element => (
+              <TodoCard
+                key={todo.id}
+                todo={todo} />
+            ))}
+          </section>
+        );
+      })}
+    </div>
   );
 }

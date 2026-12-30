@@ -1,16 +1,32 @@
 /**
- * arw style: tty
+ * arw style: fader
  *
- * Dead-simple terminal-app chrome, in the spirit of agent-oriented terminal
- * apps like cmux: flat panes split by 1px borders, a sidebar one step darker
- * than the content, no shadows, no blur, no gradients, small radii, system UI
- * text with a monospace for data. One blue accent for focus, selection, and
- * attention; status chips are the only other color. Hand-tuned, not scraped.
+ * Molded hardware on charcoal, distilled from ten stills of a motion-graphics
+ * sound-library promo. Colors were sampled from the stills, not eyeballed.
+ * One rule carries the look: controls are colorless (silver keys and knobs,
+ * slate tracks, charcoal panels) and only data gets color (amber, slate blue,
+ * sage, violet). Coral is kept for errors, so red never means a series.
  *
- * Started from bezel's token set with the bezel structure removed: no trays,
- * no squircles, no spring motion. Base-backed (no structural overrides).
+ * The stills' blue/yellow edge fringing is video compression, so it is left
+ * out. Their headline face is unidentified; Rethink Sans is the closest free
+ * match, with Inter Tight for the small neo-grotesque text.
  *
- * Dark-primary; light is a synthesized plain-white pass.
+ * Dark-only: every still is dark, so `:root` and `.dark` share one palette
+ * and the dark toggle is a no-op.
+ *
+ * Extras beyond the contract:
+ *   --arw-font-display         headline face, applied to h1/h2 below
+ *   --arw-fader-grid           backdrop grid line (PageLayout)
+ *   --arw-fader-edge           light outline of frames and tubes
+ *   --arw-fader-bevel          soft border of a molded panel
+ *   --arw-fader-inset          recessed fill inside frames and tubes
+ *   --arw-fader-panel          raised charcoal gradient, with -panel-shadow
+ *   --arw-fader-key            silver button face, with -key-shadow
+ *   --arw-fader-knob           silver knob, with -knob-shadow
+ *   --arw-fader-well           switch track when off, with -well-shadow
+ *   --arw-fader-track          switch track when on (lit slate)
+ *   --arw-fader-mold           overlay that makes any flat fill look molded
+ *   --arw-fader-series-1..4    chart colors, in this fixed order
  */
 
 @tailwind base;
@@ -19,56 +35,57 @@
 
 /* ── Tokens ─────────────────────────────────────────────────────────────── */
 
-:root {
+:root,
+.dark {
   /* Surfaces */
-  --arw-bg: #ffffff;
-  --arw-bg-alt: #f5f5f5;
-  --arw-surface: #ffffff;
-  --arw-muted: #f0f0f0;
-  --arw-border: #e2e2e2;
-  --arw-divider: #ececec;
+  --arw-bg: #232323;
+  --arw-bg-alt: #1e1e1e;
+  --arw-surface: #2c2c2b;
+  --arw-muted: #373736;
+  --arw-border: #444446;
+  --arw-divider: #4a4a4b;
 
   /* Text */
-  --arw-text-1: #1a1a1a;
-  --arw-text-2: #5e5e5e;
-  --arw-text-3: #9a9a9a;
+  --arw-text-1: #f1f1f3;
+  --arw-text-2: #ababae;
+  --arw-text-3: #8a8a8d;
 
-  /* Brand */
-  --arw-brand: #2563eb;
-  --arw-brand-hover: #1d4ed8;
-  --arw-brand-muted-bg: #e8effd;
-  --arw-brand-muted-text: #1d4ed8;
-  --arw-on-brand: #ffffff;
-  --arw-ring: #2563eb;
+  /* Brand (silver: controls carry no hue) */
+  --arw-brand: #d8d8da;
+  --arw-brand-hover: #f1f1f3;
+  --arw-brand-muted-bg: rgb(255 255 255 / 0.09);
+  --arw-brand-muted-text: #f1f1f3;
+  --arw-on-brand: #1b1b1d;
+  --arw-ring: #a9bfe0;
 
-  /* Destructive */
-  --arw-danger: #dc2626;
-  --arw-danger-hover: #b91c1c;
+  /* Destructive (light enough for the dark on-brand ink) */
+  --arw-danger: #da6664;
+  --arw-danger-hover: #e57f7c;
 
   /* Status chip pairs */
-  --arw-status-default-bg: #f0f0f0;
-  --arw-status-default-text: #5e5e5e;
-  --arw-status-default-dot: #9a9a9a;
-  --arw-status-running-bg: #e8effd;
-  --arw-status-running-text: #1d4ed8;
-  --arw-status-running-dot: #2563eb;
-  --arw-status-pending-bg: #fdf4dc;
-  --arw-status-pending-text: #8a5a00;
-  --arw-status-pending-dot: #d99a00;
-  --arw-status-retry-bg: #fdecdf;
-  --arw-status-retry-text: #a64b0c;
-  --arw-status-retry-dot: #e8730c;
-  --arw-status-success-bg: #e3f6e8;
-  --arw-status-success-text: #1b7a3a;
-  --arw-status-success-dot: #22a447;
-  --arw-status-error-bg: #fde6e6;
-  --arw-status-error-text: #b91c1c;
-  --arw-status-error-dot: #dc2626;
-  --arw-status-warning-bg: #fdf4dc;
-  --arw-status-warning-text: #8a5a00;
-  --arw-status-warning-dot: #d99a00;
+  --arw-status-default-bg: #373736;
+  --arw-status-default-text: #ababae;
+  --arw-status-default-dot: #8a8a8d;
+  --arw-status-running-bg: rgb(85 130 190 / 0.2);
+  --arw-status-running-text: #a9bfe0;
+  --arw-status-running-dot: #7d9fd1;
+  --arw-status-pending-bg: rgb(207 153 73 / 0.17);
+  --arw-status-pending-text: #dab666;
+  --arw-status-pending-dot: #cf9949;
+  --arw-status-retry-bg: rgb(214 126 72 / 0.18);
+  --arw-status-retry-text: #eba77c;
+  --arw-status-retry-dot: #d67e48;
+  --arw-status-success-bg: rgb(122 189 137 / 0.16);
+  --arw-status-success-text: #8ecc9a;
+  --arw-status-success-dot: #7abd89;
+  --arw-status-error-bg: rgb(218 102 100 / 0.18);
+  --arw-status-error-text: #ee8f8b;
+  --arw-status-error-dot: #da6664;
+  --arw-status-warning-bg: rgb(207 153 73 / 0.17);
+  --arw-status-warning-text: #dab666;
+  --arw-status-warning-dot: #cf9949;
 
-  /* Spacing scale (4pt grid), same values as klomp */
+  /* Spacing scale (4pt grid), the shared default values */
   --arw-space-xxsm: 0.25rem;
   --arw-space-xsm: 0.5rem;
   --arw-space-sm: 0.75rem;
@@ -81,63 +98,32 @@
 
   /* Shape & type */
   --arw-radius-sm: 0.25rem;
-  --arw-radius-md: 0.375rem;
-  --arw-radius-lg: 0.5rem;
-  --arw-font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --arw-font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
-  --arw-shadow-overlay: 0 0 0 1px #e2e2e2;
-}
+  --arw-radius-md: 0.5rem;
+  --arw-radius-lg: 0.875rem;
+  --arw-font-sans: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --arw-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --arw-font-display: 'Rethink Sans', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --arw-shadow-overlay: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 18px 48px -12px rgb(0 0 0 / 0.6);
 
-.dark {
-  /* Surfaces: sidebar (bg-alt) one step darker than content (bg) */
-  --arw-bg: #1c1c1e;
-  --arw-bg-alt: #151516;
-  --arw-surface: #1c1c1e;
-  --arw-muted: #262628;
-  --arw-border: #2e2e31;
-  --arw-divider: #242426;
-
-  /* Text */
-  --arw-text-1: #e8e8e8;
-  --arw-text-2: #9b9b9f;
-  --arw-text-3: #626266;
-
-  /* Brand */
-  --arw-brand: #3b82f6;
-  --arw-brand-hover: #60a5fa;
-  --arw-brand-muted-bg: rgb(59 130 246 / 0.16);
-  --arw-brand-muted-text: #93c5fd;
-  --arw-on-brand: #ffffff;
-  --arw-ring: #3b82f6;
-
-  /* Destructive */
-  --arw-danger: #ef4444;
-  --arw-danger-hover: #f87171;
-
-  /* Status chip pairs */
-  --arw-status-default-bg: #262628;
-  --arw-status-default-text: #9b9b9f;
-  --arw-status-default-dot: #626266;
-  --arw-status-running-bg: rgb(59 130 246 / 0.16);
-  --arw-status-running-text: #93c5fd;
-  --arw-status-running-dot: #3b82f6;
-  --arw-status-pending-bg: rgb(234 179 8 / 0.14);
-  --arw-status-pending-text: #fcd34d;
-  --arw-status-pending-dot: #eab308;
-  --arw-status-retry-bg: rgb(249 115 22 / 0.14);
-  --arw-status-retry-text: #fdba74;
-  --arw-status-retry-dot: #f97316;
-  --arw-status-success-bg: rgb(34 197 94 / 0.14);
-  --arw-status-success-text: #86efac;
-  --arw-status-success-dot: #22c55e;
-  --arw-status-error-bg: rgb(239 68 68 / 0.14);
-  --arw-status-error-text: #fca5a5;
-  --arw-status-error-dot: #ef4444;
-  --arw-status-warning-bg: rgb(234 179 8 / 0.14);
-  --arw-status-warning-text: #fcd34d;
-  --arw-status-warning-dot: #eab308;
-
-  --arw-shadow-overlay: 0 0 0 1px #2e2e31;
+  /* Extras */
+  --arw-fader-grid: rgb(255 255 255 / 0.035);
+  --arw-fader-edge: #77787a;
+  --arw-fader-bevel: rgb(255 255 255 / 0.07);
+  --arw-fader-inset: #1e1e1e;
+  --arw-fader-panel: linear-gradient(180deg, #363534, #2a2a28);
+  --arw-fader-panel-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 -2px 3px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.35);
+  --arw-fader-key: linear-gradient(180deg, #f1f1f3, #bdbdc0);
+  --arw-fader-key-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), inset 0 -1px 1px rgb(0 0 0 / 0.25), 0 1px 2px rgb(0 0 0 / 0.45);
+  --arw-fader-knob: linear-gradient(180deg, #f1f1f3, #c1c1c3 45%, #86868a);
+  --arw-fader-knob-shadow: inset 0 1px 1px rgb(255 255 255 / 0.9), inset 0 -1px 1px rgb(0 0 0 / 0.25), 0 1px 3px rgb(0 0 0 / 0.55);
+  --arw-fader-well: linear-gradient(180deg, #191919, #262626);
+  --arw-fader-track: linear-gradient(180deg, #5d6a80, #4b5a72 45%, #2f3a4d 60%, #29313f);
+  --arw-fader-well-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.13);
+  --arw-fader-mold: linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 45%, rgb(0 0 0 / 0.16));
+  --arw-fader-series-1: #c69333;
+  --arw-fader-series-2: #5582be;
+  --arw-fader-series-3: #67b079;
+  --arw-fader-series-4: #9b78c9;
 }
 
 /* ── Base ───────────────────────────────────────────────────────────────── */
@@ -145,5 +131,13 @@
 @layer base {
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* The axis is set directly because the base titles' font-semibold utility outranks font-weight here. */
+  h1,
+  h2 {
+    font-family: var(--arw-font-display);
+    font-variation-settings: 'wght' 750;
+    letter-spacing: -0.035em;
   }
 }

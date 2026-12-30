@@ -7,8 +7,8 @@ import {
 import { Format } from '../../src/helpers/format';
 
 describe('Format', () => {
-  it('writes local dates as DD-MM-YY', () => {
-    expect(Format.shortDate(new Date(2026, 11, 9, 23, 30))).toBe('09-12-26');
+  it('writes local dates with a short month name', () => {
+    expect(Format.shortDate(new Date(2026, 11, 9, 23, 30))).toBe('Dec 9, 2026');
   });
 
   it('writes UTC times with a Z suffix', () => {

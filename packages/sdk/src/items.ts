@@ -36,3 +36,9 @@ export interface Item {
   pinned: boolean;
   state?: string;
 }
+
+export interface QuestSummary {
+  id: string;
+  items: number;
+  lastActivity: string;
+}

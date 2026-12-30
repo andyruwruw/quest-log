@@ -2,31 +2,22 @@
 import React from 'react';
 
 // Local Imports
-import { useSettings } from '../../app/settings-context';
 import { Format } from '../../helpers/format';
-import {
-  BarStyles,
-  Glyphs,
-} from '../../helpers/glyphs';
-import TextBlock from '../../kit/text-block';
-import TextTable from '../../kit/text-table';
+import RingChart from '../../components/ui/data/ring-chart';
+import { SeriesPaint } from '../../components/ui/data/series-paint';
+import Card from '../../components/ui/primitives/card';
 
 // Types
-import type { Tone } from '../../helpers/format';
-import type {
-  BarStyle,
-  Segment,
-} from '../../helpers/glyphs';
-import type { TextColumn } from '../../kit/text-table';
+import type { RingSegment } from '../../components/ui/data/ring-chart';
 import type {
   DemoUsage,
   QuestSpend,
 } from '../../types/demo';
 
 /**
- * Width of the spend bars, in cells.
+ * Ring diameter in px.
  */
-const BAR_WIDTH = 40;
+const RING_SIZE = 320;
 
 /**
  * Props for the UsageWorkspaces component.
@@ -39,62 +30,55 @@ interface UsageWorkspacesProps {
 }
 
 /**
- * Workspace columns: name, a bar scaled to the largest, spend, and share.
- *
- * @param {number} max - Largest spend.
- * @param {number} total - Total spend.
- * @param {BarStyle} style - Bar style.
- * @returns {TextColumn<QuestSpend>[]} Columns.
- */
-const columns = (max: number, total: number, style: BarStyle): TextColumn<QuestSpend>[] => [
-  {
-    key: 'quest',
-    label: 'workspace',
-    text: (row: QuestSpend): string => row.quest,
-  },
-  {
-    key: 'bar',
-    width: BAR_WIDTH,
-    text: (): string => '',
-    segments: (row: QuestSpend): Segment[] => Glyphs.bar(row.spend, max, BAR_WIDTH, style, 'accent'),
-    solid: style === 'block',
-  },
-  {
-    key: 'spend',
-    label: 'spend',
-    align: 'right',
-    text: (row: QuestSpend): string => Format.usd(row.spend),
-  },
-  {
-    key: 'share',
-    label: 'share',
-    align: 'right',
-    text: (row: QuestSpend): string => `${Math.round(total > 0 ? (row.spend / total) * 100 : 0)}%`,
-    tone: (): Tone => 'muted',
-  },
-];
-
-/**
- * Spend by workspace.
+ * Spend by workspace: a ring of shares beside a bar per workspace, in
+ * matching colors.
  *
  * @param {UsageWorkspacesProps} props - Component props.
  * @returns {React.JSX.Element} The rendered tab.
  */
 function UsageWorkspaces({ data }: UsageWorkspacesProps): React.JSX.Element {
-  const { get } = useSettings();
   const spends = data.byQuest.map((row: QuestSpend): number => row.spend);
   const total = spends.reduce((sum: number, v: number): number => sum + v, 0);
+  const max = Math.max(...spends, 0);
 
   return (
-    <TextBlock
-      aside={<span className='text-foreground'>{Format.usd(total)}</span>}
-      label='by workspace'>
-      <TextTable
-        header
-        columns={columns(Math.max(...spends, 0), total, BarStyles.parse(get('appearance.barStyle')))}
-        rowKey={(row: QuestSpend): string => row.quest}
-        rows={data.byQuest} />
-    </TextBlock>
+    <div className='grid flex-1 grid-cols-1 gap-md 2xl:grid-cols-[1fr_2.4fr]'>
+      <Card className='flex items-center justify-center p-lg'>
+        <RingChart
+          className='!flex-row !gap-xxl [&_li]:text-lg'
+          formatValue={Format.usd}
+          label='Spend by workspace'
+          segments={data.byQuest.map((row: QuestSpend): RingSegment => ({ label: row.quest, value: row.spend }))}
+          size={RING_SIZE}
+          value={Format.usd(total)} />
+      </Card>
+      <Card className='flex flex-col divide-y divide-divider px-xl'>
+        {data.byQuest.map((row: QuestSpend, i: number): React.JSX.Element => (
+          <div
+            key={row.quest}
+            className='grid min-h-[4rem] flex-1 grid-cols-[9rem_minmax(0,1fr)_5rem_3rem] items-center gap-xl tabular-nums'
+            data-testid='workspace-row'>
+            <span className='truncate text-2xl font-medium'>
+              {row.quest}
+            </span>
+            <div className='flex h-5 rounded-full border border-[color:var(--arw-fader-edge)] bg-[color:var(--arw-fader-inset)] p-px'>
+              <div
+                className='h-full rounded-full bg-[image:var(--arw-fader-mold)]'
+                style={{
+                  width: `${max > 0 ? (row.spend / max) * 100 : 0}%`,
+                  backgroundColor: SeriesPaint.at(i),
+                }} />
+            </div>
+            <span className='text-right text-2xl font-bold'>
+              {Format.usd(row.spend)}
+            </span>
+            <span className='text-right text-xl text-foreground-muted'>
+              {`${Math.round(total > 0 ? (row.spend / total) * 100 : 0)}%`}
+            </span>
+          </div>
+        ))}
+      </Card>
+    </div>
   );
 }
 

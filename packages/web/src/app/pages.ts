@@ -1,3 +1,14 @@
+// Packages
+import {
+  Activity,
+  Bot,
+  FolderKanban,
+  Gauge,
+  LayoutList,
+  ListTodo,
+  Settings2,
+} from 'lucide-react';
+
 // Local Imports
 import { PageRegistry } from './page-registry';
 import MonitorPage from '../pages/monitor/monitor-page';
@@ -16,42 +27,49 @@ const PAGES = new PageRegistry()
     id: 'overview',
     title: 'Overview',
     path: '/overview',
+    icon: LayoutList,
     component: OverviewPage,
   })
   .register({
     id: 'projects',
     title: 'Projects',
     path: '/projects',
+    icon: FolderKanban,
     component: ProjectsPage,
   })
   .register({
     id: 'sessions',
     title: 'Sessions',
     path: '/sessions',
+    icon: Bot,
     component: SessionsPage,
   })
   .register({
     id: 'todos',
     title: 'Todos',
     path: '/todos',
+    icon: ListTodo,
     component: TodosPage,
   })
   .register({
     id: 'monitor',
     title: 'Monitor',
     path: '/monitor',
+    icon: Activity,
     component: MonitorPage,
   })
   .register({
     id: 'usage',
     title: 'Usage',
     path: '/usage',
+    icon: Gauge,
     component: UsagePage,
   })
   .register({
     id: 'settings',
     title: 'Settings',
     path: '/settings',
+    icon: Settings2,
     required: true,
     component: SettingsPage,
   });

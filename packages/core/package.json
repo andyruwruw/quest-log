@@ -10,7 +10,14 @@
       "default": "./dist/index.js"
     }
   },
+  "bin": {
+    "quest-log-server": "./dist/main.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts"
+  },
   "dependencies": {
-    "@quest-log/sdk": "0.1.0"
+    "@quest-log/sdk": "0.1.0",
+    "zod": "^4.2.0"
   }
 }

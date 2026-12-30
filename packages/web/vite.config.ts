@@ -14,6 +14,12 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5173,
     strictPort: true,
+    proxy: {
+      '/api': {
+        target: `http://127.0.0.1:${process.env.QUEST_LOG_PORT ?? 47823}`,
+        changeOrigin: true,
+      },
+    },
   },
   preview: {
     host: '127.0.0.1',

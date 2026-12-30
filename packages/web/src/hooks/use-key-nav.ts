@@ -24,6 +24,16 @@ const ROW = '[data-row]';
 const TAB = '[data-tab]';
 
 /**
+ * Selector for controls inside a row, which work on the first click.
+ */
+const CONTROL = '[data-control]';
+
+/**
+ * Selector for a text field above the first row.
+ */
+const CURSOR_TOP = '[data-cursor-top] input';
+
+/**
  * Elements matching a selector, in document order.
  *
  * @param {string} selector - CSS selector.
@@ -62,7 +72,7 @@ const entryRow = (): HTMLElement | undefined => all(TAB).find((el: HTMLElement):
  * right move between them and switch tab. Up and down move within the list
  * (in the sidebar this also switches page), right or Enter steps from the
  * sidebar into the rows, left or Backspace steps back, and Enter on a row
- * activates it. Up from the first row reaches the page's `data-cursor-top`
+ * activates it. Up from the first row reaches the field inside the page's `data-cursor-top`
  * element, such as a search box, when it has one. Pointers follow the same model: the first click or tap on a
  * link or row only moves the cursor to it, and a second one opens it.
  */
@@ -87,7 +97,8 @@ export function useKeyNav(): void {
        * before the press moves focus onto it.
        */
       const onPointerDown = (e: PointerEvent): void => {
-        const target = (e.target as Element | null)?.closest<HTMLElement>(`${NAV}, ${ROW}`);
+        const pointed = e.target as Element | null;
+        const target = pointed?.closest(CONTROL) ? null : pointed?.closest<HTMLElement>(`${NAV}, ${ROW}`);
         pressed = target ? { target, wasCursor: document.activeElement === target } : null;
       };
 
@@ -119,10 +130,10 @@ export function useKeyNav(): void {
   useEffect(
     (): () => void => {
       /**
-       * Moves the cursor by one within a list, clamped at the ends.
+       * The element one away from another within a list, clamped at the ends.
        */
-      const step = (list: HTMLElement[], by: number): HTMLElement | undefined => {
-        const at = list.indexOf(document.activeElement as HTMLElement);
+      const step = (list: HTMLElement[], from: HTMLElement | null, by: number): HTMLElement | undefined => {
+        const at = from ? list.indexOf(from) : -1;
         return list[Math.min(list.length - 1, Math.max(0, at + by))];
       };
 
@@ -131,7 +142,7 @@ export function useKeyNav(): void {
        */
       const inNav = (action: KeyAction): void => {
         if (action === 'up' || action === 'down') {
-          const next = step(all(NAV), action === 'up' ? -1 : 1);
+          const next = step(all(NAV), document.activeElement as HTMLElement | null, action === 'up' ? -1 : 1);
           const to = next?.getAttribute('href');
           if (next && to) {
             focus(next);
@@ -149,14 +160,14 @@ export function useKeyNav(): void {
         if ((action === 'left' && tabs[0] === tab) || action === 'back') {
           focus(activeNav());
         } else if (action === 'left' || action === 'right') {
-          const next = step(tabs, action === 'left' ? -1 : 1);
+          const next = step(tabs, tab, action === 'left' ? -1 : 1);
           const to = next?.getAttribute('href');
           if (next && to) {
             focus(next);
             navigate(to);
           }
         } else if (action === 'down') {
-          focus(rows[0] ?? document.querySelector<HTMLElement>('[data-cursor-top]') ?? tab);
+          focus(rows[0] ?? document.querySelector<HTMLElement>(CURSOR_TOP) ?? tab);
         } else if (action === 'enter') {
           tab.click();
         }
@@ -171,9 +182,9 @@ export function useKeyNav(): void {
         if (tabs.includes(row)) {
           inTabs(action, row, tabs, rows);
         } else if (action === 'up' && rows[0] === row) {
-          focus(tabs.length > 0 ? entryRow() : document.querySelector<HTMLElement>('[data-cursor-top]') ?? row);
+          focus(tabs.length > 0 ? entryRow() : document.querySelector<HTMLElement>(CURSOR_TOP) ?? row);
         } else if (action === 'up' || action === 'down') {
-          focus(step(rows, action === 'up' ? -1 : 1));
+          focus(step(rows, row, action === 'up' ? -1 : 1));
         } else if (action === 'left' || action === 'back') {
           focus(activeNav());
         } else if (action === 'enter') {
@@ -186,7 +197,8 @@ export function useKeyNav(): void {
        */
       const onKeyDown = (e: KeyboardEvent): void => {
         const action = KeyMap.action(e);
-        if (!action) {
+        // A focused control, such as a segmented choice, uses the arrow keys itself.
+        if (!action || e.defaultPrevented) {
           return;
         }
         const current = document.activeElement as HTMLElement | null;

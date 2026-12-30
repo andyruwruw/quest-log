@@ -1,27 +1,15 @@
 // Packages
-import React, {
-  useRef,
-  useState,
-} from 'react';
+import React, { useRef } from 'react';
 
 // Local Imports
-import { Glyphs } from '../../helpers/glyphs';
+import Button from '../../components/ui/controls/button';
+import SettingControl from './setting-control';
 
 // Types
 import type {
   SettingDef,
   SettingValue,
 } from '../../app/settings-schema';
-
-/**
- * Width of the control column, in cells.
- */
-const CONTROL_WIDTH = 12;
-
-/**
- * Width of the label column, in cells.
- */
-const LABEL_WIDTH = 16;
 
 /**
  * Props for the SettingRow component.
@@ -54,27 +42,11 @@ interface SettingRowProps {
 }
 
 /**
- * The control text for a value: `[x]`, `‹ 24h ›`, or `[ 13 ]`.
- *
- * @param {SettingDef} def - Setting.
- * @param {SettingValue} value - Value.
- * @returns {string} Control text.
- */
-const controlText = (def: SettingDef, value: SettingValue): string => {
-  if (def.type === 'boolean') {
-    return value ? '[x]' : '[ ]';
-  }
-  if (def.type === 'enum') {
-    return `‹ ${String(value)} ›`;
-  }
-  return `[ ${String(value)} ]`;
-};
-
-/**
- * One setting on one line: a modified marker, the control, the label, and
- * the description. Opening the row (Enter, or a second click) flips a
- * checkbox, steps an enum to its next option, or edits a number or text in
- * place (Enter saves, Escape cancels). Delete restores the default.
+ * One setting: label and description beside its control, with a Reset button
+ * once changed. The control works directly. Opening the row (Enter, or a
+ * second click) flips a switch, steps a choice to its next option, or moves
+ * into a number or text field, where Enter or Escape comes back. Delete
+ * restores the default.
  *
  * @param {SettingRowProps} props - Component props.
  * @returns {React.JSX.Element} The rendered row.
@@ -87,10 +59,6 @@ function SettingRow({
   onReset,
 }: SettingRowProps): React.JSX.Element {
   const row = useRef<HTMLDivElement>(null);
-  const [
-    draft,
-    setDraft,
-  ] = useState<string | null>(null);
 
   /**
    * Applies the row's open action for its control type.
@@ -102,84 +70,69 @@ function SettingRow({
       const options = def.options ?? [];
       onChange(options[(options.indexOf(String(value)) + 1) % options.length] ?? def.default);
     } else {
-      setDraft(String(value));
+      row.current?.querySelector('input')?.select();
     }
   };
 
   /**
-   * Saves the draft when it parses, then returns the cursor to the row.
+   * Whether an event came from a text field rather than the row or a button.
    */
-  const commit = (): void => {
-    if (draft !== null) {
-      if (def.type === 'number') {
-        const n = Number(draft);
-        if (draft.trim() !== '' && Number.isFinite(n)) {
-          onChange(Math.min(def.max ?? Infinity, Math.max(def.min ?? -Infinity, n)));
-        }
-      } else {
-        onChange(draft);
-      }
-    }
-    setDraft(null);
-    row.current?.focus();
-  };
+  const fromField = (e: React.SyntheticEvent): boolean => e.target instanceof HTMLInputElement;
 
   return (
     <div
       ref={row}
       data-row
-      className='flex h-cell whitespace-pre'
+      className='flex min-h-[3.2rem] flex-wrap items-center justify-between gap-x-lg gap-y-xsm px-lg py-xsm'
       data-setting={def.key}
       data-testid='setting'
       tabIndex={-1}
-      onClick={(): void => {
-        if (draft === null && (window.getSelection()?.isCollapsed ?? true)) {
+      title={def.key}
+      onClick={(e: React.MouseEvent): void => {
+        if (!(e.target as Element).closest('[data-control]') && (window.getSelection()?.isCollapsed ?? true)) {
           activate();
         }
       }}
-      onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>): void => {
+      onKeyDown={(e: React.KeyboardEvent): void => {
         if (e.key === 'Delete' && e.target === row.current) {
           onReset();
+        } else if (fromField(e) && (e.key === 'Enter' || e.key === 'Escape')) {
+          row.current?.focus();
         }
       }}>
-      <span className='shrink-0 text-status-running-foreground'>
-        {modified ? '● ' : '  '}
-      </span>
-      {draft === null
-        ? (
-          <span className={`shrink-0 ${def.type === 'boolean' && !value ? 'text-foreground-subtle' : 'text-status-success-foreground'}`}>
-            {Glyphs.fit(controlText(def, value), CONTROL_WIDTH)}
-          </span>
-        )
-        : (
-          <input
-            autoFocus
-            className='h-cell shrink-0 bg-muted px-0 text-foreground outline-none'
-            data-testid='setting-input'
-            style={{ width: `calc(var(--ql-cell-width) * ${CONTROL_WIDTH})` }}
-            value={draft}
-            onBlur={(): void => setDraft(null)}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>): void => setDraft(e.target.value)}
-            onClick={(e: React.MouseEvent): void => e.stopPropagation()}
-            onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>): void => {
-              e.stopPropagation();
-              if (e.key === 'Enter') {
-                commit();
-              } else if (e.key === 'Escape') {
-                setDraft(null);
-                row.current?.focus();
-              }
-            }} />
-        )}
-      <span className='shrink-0 text-foreground'>
-        {Glyphs.fit(def.label, LABEL_WIDTH)}
-      </span>
-      <span className='min-w-0 flex-1 overflow-hidden text-ellipsis text-foreground-muted'>
-        {def.description}
-      </span>
-      <span className='shrink-0 text-foreground-subtle'>
-        {`  ${def.key}`}
-      </span>
+      <div className='min-w-0 flex-1 basis-48'>
+        <div className='flex min-h-[1.875rem] items-center gap-xsm text-lg font-medium'>
+          {def.label}
+          {modified && (
+            <span data-control>
+              <Button
+                variant='ghost'
+                onClick={(): void => {
+                  onReset();
+                  row.current?.focus();
+                }}>
+                Reset
+              </Button>
+            </span>
+          )}
+        </div>
+        <div className='text-sm text-foreground-muted'>
+          {def.description}
+        </div>
+      </div>
+      <div
+        data-control
+        className='flex shrink-0'
+        onClick={(e: React.MouseEvent): void => {
+          if (!fromField(e)) {
+            row.current?.focus();
+          }
+        }}>
+        <SettingControl
+          def={def}
+          value={value}
+          onChange={onChange} />
+      </div>
     </div>
   );
 }

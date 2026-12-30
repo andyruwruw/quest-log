@@ -16,19 +16,21 @@ interface NavRailProps {
 }
 
 /**
- * Builds the class string for one nav link.
+ * Builds the class string for one nav button. The `before` box reaches half
+ * way across the gaps, so taps between two buttons still land.
  *
  * @param {{ isActive: boolean }} state - Router link state.
  * @returns {string} Class names.
  */
 const linkClass = ({ isActive }: { isActive: boolean }): string => {
-  const tone = isActive ? 'text-foreground' : 'text-foreground-subtle';
-  return `block h-cell whitespace-pre ${tone}`;
+  const tone = isActive
+    ? 'bg-[image:var(--arw-fader-panel)] font-semibold text-foreground shadow-[shadow:var(--arw-fader-panel-shadow)] ring-1 ring-[color:var(--arw-fader-edge)]'
+    : 'text-foreground-muted hover:bg-muted hover:text-foreground';
+  return `relative flex h-nav-item shrink-0 items-center gap-sm rounded-md px-sm text-base before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] ${tone}`;
 };
 
 /**
- * Page list for the strip: one line of text per page, the current one
- * brighter.
+ * The column of page buttons down the left edge.
  *
  * @param {NavRailProps} props - Component props.
  * @returns {React.JSX.Element} The rendered nav.
@@ -37,15 +39,21 @@ function NavRail({ pages }: NavRailProps): React.JSX.Element {
   return (
     <nav
       aria-label='Pages'
-      className='flex w-nav shrink-0 flex-col px-cell'>
-      {pages.map((page: PageEntry): React.JSX.Element => (
+      className='flex flex-col gap-sm'>
+      {pages.map(({
+        id,
+        title,
+        path,
+        icon: Icon,
+      }: PageEntry): React.JSX.Element => (
         <NavLink
-          key={page.id}
+          key={id}
           data-nav
           className={linkClass}
-          data-testid={`nav-${page.id}`}
-          to={page.path}>
-          {page.title.toLowerCase()}
+          data-testid={`nav-${id}`}
+          to={path}>
+          <Icon size={22} />
+          {title}
         </NavLink>
       ))}
     </nav>

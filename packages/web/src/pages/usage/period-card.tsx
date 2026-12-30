@@ -3,14 +3,12 @@ import React from 'react';
 
 // Local Imports
 import { Format } from '../../helpers/format';
-import { PaintStyle } from '../../helpers/paint';
 import { UsageStats } from '../../helpers/usage-stats';
-import DenseBarChart from '../../kit/charts/dense-bar-chart';
-import KeyValues from '../../kit/key-values';
-import TextBlock from '../../kit/text-block';
+import Card from '../../components/ui/primitives/card';
+import DayBars from './day-bars';
+import KeyValues from './key-values';
 
 // Types
-import type { Paint } from '../../helpers/paint';
 import type { DayUsage } from '../../types/demo';
 
 /**
@@ -19,16 +17,11 @@ import type { DayUsage } from '../../types/demo';
 const HISTORY = 90;
 
 /**
- * Width of a card's chart and stats, in cells: two bars per cell.
- */
-const WIDTH = HISTORY / 2;
-
-/**
  * Props for the PeriodCard component.
  */
 interface PeriodCardProps {
   /**
-   * Label, such as `7d`.
+   * Label, such as `7 days`.
    */
   label: string;
 
@@ -41,11 +34,6 @@ interface PeriodCardProps {
    * Days in the period, or undefined for all of them.
    */
   count?: number;
-
-  /**
-   * Color of the period's bars and total.
-   */
-  color: Paint;
 
   /**
    * Test id.
@@ -65,42 +53,47 @@ function PeriodCard({
   label,
   days,
   count,
-  color,
   testId,
 }: PeriodCardProps): React.JSX.Element {
   const stats = UsageStats.period(days, count);
   const history = days.slice(-HISTORY).map((d: DayUsage): number => d.cost);
   const values = [...Array<number>(HISTORY - history.length).fill(0), ...history];
-  const lit = HISTORY - Math.min(HISTORY, count ?? HISTORY);
 
   return (
-    <div data-testid={testId}>
-      <TextBlock
-        aside={<span className='text-foreground-subtle'>{`${stats.activeDays}/${stats.days} active`}</span>}
-        label={label}>
-        <DenseBarChart
-          color={(_: number, i: number): Paint => (i >= lit ? color : 'track')}
+    <Card className='p-lg'>
+      <div
+        className='flex h-full flex-col justify-between gap-md'
+        data-testid={testId}>
+        <div className='flex items-baseline justify-between'>
+          <h2 className='m-0 text-2xl'>
+            {label}
+          </h2>
+          <span className='text-sm text-foreground-subtle'>
+            {`${stats.activeDays}/${stats.days} active`}
+          </span>
+        </div>
+        <DayBars
+          label={`Spend per day over the last ${HISTORY} days, with ${label.toLowerCase()} lit`}
+          lit={Math.min(HISTORY, count ?? HISTORY)}
           testId={testId && `${testId}-chart`}
-          tip={(v: number, i: number): string => `${Format.shortDate(UsageStats.dateOf(i, HISTORY))}  ${Format.usd(v)}`}
           values={values} />
-        <div className='h-cell' />
-        <div className='h-cell whitespace-pre'>
-          <span {...PaintStyle.props(color)}>{Format.usd(stats.spend)}</span>
+        <div className='flex items-baseline justify-between'>
+          <span className='text-4xl font-bold tracking-tight'>
+            {Format.usd(stats.spend)}
+          </span>
+          <span className='text-base text-foreground-muted'>
+            {`${Format.usd(stats.spendPerActiveDay)} / active day`}
+          </span>
         </div>
-        <div className='h-cell whitespace-pre text-foreground-muted'>
-          {`${Format.usd(stats.spendPerActiveDay)} / active day`}
-        </div>
-        <div className='h-cell' />
         <KeyValues
           rows={[
-            { label: 'tokens', value: Format.tokens(stats.tokens) },
-            { label: 'tokens / active day', value: Format.tokens(stats.tokensPerActiveDay) },
-            { label: 'cost / 1M tokens', value: Format.usd(stats.costPerMillion) },
-            { label: 'cost / day', value: Format.usd(stats.spendPerDay) },
-          ]}
-          width={WIDTH} />
-      </TextBlock>
-    </div>
+            { label: 'Tokens', value: Format.tokens(stats.tokens) },
+            { label: 'Tokens / active day', value: Format.tokens(stats.tokensPerActiveDay) },
+            { label: 'Cost / 1M tokens', value: Format.usd(stats.costPerMillion) },
+            { label: 'Cost / day', value: Format.usd(stats.spendPerDay) },
+          ]} />
+      </div>
+    </Card>
   );
 }
 

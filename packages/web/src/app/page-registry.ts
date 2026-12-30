@@ -1,4 +1,5 @@
 // Packages
+import type { LucideIcon } from 'lucide-react';
 import type React from 'react';
 
 /**
@@ -19,6 +20,11 @@ export interface PageEntry {
    * Route path.
    */
   path: string;
+
+  /**
+   * Nav icon.
+   */
+  icon: LucideIcon;
 
   /**
    * Always shown; Settings cannot hide it.

@@ -49,6 +49,11 @@ export interface SettingDef {
    * Highest allowed value, for numbers.
    */
   max?: number;
+
+  /**
+   * How far one press of plus or minus moves, for numbers.
+   */
+  step?: number;
 }
 
 /**
@@ -114,42 +119,15 @@ export class SettingsSchema {
         title: 'Appearance',
         subsections: [
           {
-            title: 'Text',
-            settings: [
-              {
-                key: 'appearance.fontSize',
-                label: 'Font size',
-                description: 'Text size in pixels. The character grid scales with it.',
-                type: 'number',
-                default: 13,
-                min: 9,
-                max: 32,
-              },
-            ],
-          },
-          {
-            title: 'Bars',
-            settings: [
-              {
-                key: 'appearance.barStyle',
-                label: 'Bar style',
-                description: 'Bars in tables: a light line, a heavy line, or solid blocks.',
-                type: 'enum',
-                default: 'line',
-                options: ['thin', 'line', 'block'],
-              },
-            ],
-          },
-          {
             title: 'Clock',
             settings: [
               {
                 key: 'appearance.clock',
                 label: 'Clock format',
-                description: 'How the status line shows local time. UTC is always 24-hour.',
+                description: 'How the clock shows local time. UTC is always 24-hour.',
                 type: 'enum',
-                default: '24h',
-                options: ['24h', '12h'],
+                default: '12h',
+                options: ['12h', '24h'],
               },
             ],
           },
@@ -164,7 +142,7 @@ export class SettingsSchema {
               {
                 key: 'usage.limit.enabled',
                 label: 'Show limit',
-                description: 'Show a full-width line of this month\'s spend against a limit.',
+                description: 'Show this month\'s spend against a limit.',
                 type: 'boolean',
                 default: true,
               },
@@ -184,6 +162,7 @@ export class SettingsSchema {
                 default: 1500,
                 min: 0,
                 max: 1000000,
+                step: 100,
               },
             ],
           },
@@ -197,23 +176,6 @@ export class SettingsSchema {
                 type: 'enum',
                 default: '30d',
                 options: ['90d', '30d', 'mtd'],
-              },
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Overview',
-        subsections: [
-          {
-            title: 'Stream',
-            settings: [
-              {
-                key: 'overview.pinAsks',
-                label: 'Pin asks',
-                description: 'Keep items waiting on you above everything else.',
-                type: 'boolean',
-                default: true,
               },
             ],
           },

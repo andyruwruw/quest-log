@@ -4,12 +4,14 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { Search } from 'lucide-react';
 
 // Local Imports
 import { useSettings } from '../../app/settings-context';
-import TextBlock from '../../kit/text-block';
-import TextLine from '../../kit/text-line';
-import SettingRow from './setting-row';
+import EmptyNote from '../../components/layout/empty-note';
+import TextField from '../../components/ui/controls/text-field';
+import Card from '../../components/ui/primitives/card';
+import SettingGroup from './setting-group';
 
 // Types
 import type {
@@ -23,7 +25,7 @@ import type {
  */
 interface Match {
   /**
-   * Heading, such as `tabs › visibility`.
+   * Heading, such as `Tabs: visibility`.
    */
   heading: string;
 
@@ -44,7 +46,7 @@ interface Match {
 const search = (sections: SettingSection[], query: string): Match[] => {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   return sections.flatMap((section: SettingSection): Match[] => section.subsections.map((sub: SettingSubsection): Match => {
-    const heading = `${section.title} › ${sub.title}`.toLowerCase();
+    const heading = `${section.title}: ${sub.title.toLowerCase()}`;
     return {
       heading,
       settings: sub.settings.filter((def: SettingDef): boolean => {
@@ -56,9 +58,8 @@ const search = (sections: SettingSection[], query: string): Match[] => {
 };
 
 /**
- * VS Code-style settings: a search line, sections and subsections of
- * labelled controls, and the resulting settings.json beside them. `/`
- * jumps to search.
+ * Every setting as cards of labelled controls, with search and the resulting
+ * settings.json beside them. `/` jumps to search.
  *
  * @returns {React.JSX.Element} The rendered page.
  */
@@ -66,11 +67,8 @@ export default function SettingsPage(): React.JSX.Element {
   const {
     sections,
     overrides,
-    get,
-    set,
-    reset,
   } = useSettings();
-  const input = useRef<HTMLInputElement>(null);
+  const searchBox = useRef<HTMLDivElement>(null);
   const [
     query,
     setQuery,
@@ -82,7 +80,7 @@ export default function SettingsPage(): React.JSX.Element {
         const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
         if (e.key === '/' && !typing) {
           e.preventDefault();
-          input.current?.focus();
+          searchBox.current?.querySelector('input')?.focus();
         }
       };
       window.addEventListener('keydown', onKeyDown);
@@ -92,60 +90,52 @@ export default function SettingsPage(): React.JSX.Element {
   );
 
   const matches = search(sections, query);
-  const json = JSON.stringify(overrides, null, 2).split('\n');
 
   return (
-    <div className='grid grid-cols-[3fr_1fr] gap-cells-4'>
-      <div className='min-w-0'>
-        <label className='mb-[var(--ql-cell-height)] flex h-cell whitespace-pre'>
-          <span className='text-foreground-subtle'>
-            {'search  '}
-          </span>
-          <input
-            ref={input}
-            data-cursor-top
-            className='h-cell min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-foreground-subtle focus:bg-muted'
-            data-testid='settings-search'
-            placeholder='type to filter, / to focus'
-            value={query}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>): void => setQuery(e.target.value)}
-            onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>): void => {
-              if (e.key === 'ArrowDown' || e.key === 'Enter') {
-                e.preventDefault();
-                document.querySelector<HTMLElement>('[data-setting]')?.focus();
-              } else if (e.key === 'Escape') {
-                setQuery('');
-              }
-            }} />
-        </label>
-        {matches.length === 0 && <TextLine>{`no settings match "${query}"`}</TextLine>}
+    <div className='grid gap-md lg:grid-cols-[minmax(0,1fr)_minmax(16rem,18%)]'>
+      <div className='gap-md xl:columns-2 min-[2000px]:columns-3'>
+        {matches.length === 0 && <EmptyNote>{`No settings match "${query}"`}</EmptyNote>}
         {matches.map((match: Match): React.JSX.Element => (
-          <TextBlock
+          <div
             key={match.heading}
-            label={match.heading}>
-            {match.settings.map((def: SettingDef): React.JSX.Element => (
-              <SettingRow
-                key={def.key}
-                def={def}
-                modified={def.key in overrides}
-                value={get(def.key) ?? def.default}
-                onChange={(value): void => set(def.key, value)}
-                onReset={(): void => reset(def.key)} />
-            ))}
-          </TextBlock>
+            className='break-inside-avoid pb-md'>
+            <SettingGroup
+              settings={match.settings}
+              title={match.heading} />
+          </div>
         ))}
       </div>
-      <TextBlock label='settings.json'>
-        <div data-testid='settings-json'>
-          {json.map((line: string, i: number): React.JSX.Element => (
-            <div
-              key={i}
-              className='h-cell whitespace-pre text-foreground-muted'>
-              {line}
-            </div>
-          ))}
+      <div className='flex flex-col gap-md'>
+        <div
+          ref={searchBox}
+          data-cursor-top
+          data-testid='settings-search'
+          onKeyDown={(e: React.KeyboardEvent): void => {
+            if (e.key === 'ArrowDown' || e.key === 'Enter') {
+              e.preventDefault();
+              document.querySelector<HTMLElement>('[data-setting]')?.focus();
+            } else if (e.key === 'Escape') {
+              setQuery('');
+            }
+          }}>
+          <TextField
+            clearable
+            placeholder='Search, / to focus'
+            prependInnerIcon={<Search size={18} />}
+            value={query}
+            onChange={setQuery} />
         </div>
-      </TextBlock>
+        <Card className='p-lg'>
+          <h2 className='m-0 pb-sm text-2xl'>
+            settings.json
+          </h2>
+          <pre
+            className='m-0 whitespace-pre-wrap break-words font-mono text-sm text-foreground-muted'
+            data-testid='settings-json'>
+            {JSON.stringify(overrides, null, 2)}
+          </pre>
+        </Card>
+      </div>
     </div>
   );
 }
